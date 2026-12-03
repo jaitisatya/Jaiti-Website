@@ -28,21 +28,10 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="support.css">
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts.css">
 
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDSW3Y66RZ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
 
-      gtag('config', 'G-XDSW3Y66RZ');
-    </script>
-
-    <style>
+<style>
         .policy-body {
             background: #fff;
             max-width: 860px;
@@ -135,13 +124,18 @@
 <!-- ================= NAVIGATION ================= -->
 <nav class="navbar">
     <div class="container nav-container">
-        <a href="./" class="logo">
-            <img src="images/logo.webp" alt="Jaiti Foundation Logo" width="38" height="38" decoding="async" fetchpriority="high">
-            <span>Jaiti Foundation</span>
+        <a href="./" class="logo" aria-label="Jaiti Foundation (जयति फाउंडेशन)">
+            <img src="images/logo.webp" alt="Jaiti Foundation Logo" width="40" height="40" decoding="async" fetchpriority="high">
+            <div class="logo-text">
+                <span class="logo-en">Jaiti Foundation</span>
+                <span class="logo-hi">जयति फाउंडेशन</span>
+            </div>
         </a>
 
         <button class="mobile-menu-btn" aria-label="Toggle menu">
-            <span></span><span></span><span></span>
+            <span></span>
+            <span></span>
+            <span></span>
         </button>
 
         <ul class="nav-links">
@@ -238,7 +232,6 @@
                 <li>Browser type and version</li>
                 <li>Device type (mobile, desktop, tablet)</li>
                 <li>Pages visited, time spent, and referring website</li>
-                <li>Approximate location (city/country level only) via Google Analytics</li>
                 <li>Basic browser localStorage data used strictly for local caching and smooth website functionality</li>
             </ul>
 
@@ -257,7 +250,7 @@
                 <li><strong>To coordinate volunteers and supporters</strong> — processing volunteer requests, acknowledging contributions, and maintaining required NGO accounting records</li>
                 <li><strong>To run our educational programs</strong> — tracking student attendance, supporting learning progress, contacting parents or guardians in emergencies, and helping eligible children with formal school enrollment</li>
                 <li><strong>To send updates</strong> — only if you have requested or opted in to hear from us</li>
-                <li><strong>To improve our website</strong> — understanding anonymous traffic patterns so we can improve accessibility and content</li>
+                <li><strong>To improve our website</strong> — improving website accessibility, structure, and educational content</li>
             </ul>
             <p>
                 We will <strong>never sell, rent, or trade</strong> personal information of donors, volunteers, 
@@ -295,11 +288,7 @@
                 functionality on your device. This does not track you across other websites.
             </p>
             <p>
-                We use <strong>Google Analytics (gtag.js, Measurement ID: G-XDSW3Y66RZ)</strong> to understand 
-                anonymous website traffic patterns, pages visited, and general visitor engagement so we can 
-                improve our educational content and website accessibility. Google Analytics collects anonymized 
-                usage information in accordance with Google's Privacy Policy. We do not use advertising cookies 
-                or third-party marketing trackers.
+                We do not use Google Analytics, advertising cookies, or third-party marketing trackers on our website.
             </p>
 
             <!-- 6 -->
@@ -309,7 +298,7 @@
                 <li><strong>Google Firebase (Firestore &amp; Authentication)</strong> — for secure internal database storage and restricted administrator login</li>
                 <li><strong>Cloudinary</strong> — for hosting optimized website and activity photographs</li>
                 <li><strong>Formspree</strong> — to securely receive and forward messages submitted through our website contact form to our email</li>
-                <li><strong>Google Analytics</strong> — for anonymous website traffic measurement and statistics (Measurement ID: G-XDSW3Y66RZ)</li>
+                
                 <li><strong>WhatsApp</strong> — for direct chat communication (governed by WhatsApp's Privacy Policy)</li>
                 <li><strong>YouTube</strong> — for embedded educational and documentary videos</li>
                 <li><strong>Google Fonts &amp; Google Maps</strong> — for website typography and location directions</li>

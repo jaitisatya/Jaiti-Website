@@ -813,63 +813,114 @@ window.addEventListener('load', function () {
 // ========== ENHANCED GALLERY LIGHTBOX ==========
 let currentLightboxIndex = 0;
 let galleryImages = [];
+let lightboxTriggerEl = null;
+let lightboxHistoryPushed = false;
+
+function getFullResImageSrc(item, img) {
+    if (item.dataset.highres) {
+        return item.dataset.highres;
+    }
+    const srcset = img.getAttribute('srcset');
+    if (srcset) {
+        const candidates = srcset.split(',').map(part => {
+            const tokens = part.trim().split(/\s+/);
+            const url = tokens[0] || '';
+            const descriptor = tokens[1] || '0w';
+            const width = parseInt(descriptor, 10) || 0;
+            return { url, width };
+        }).filter(c => c.url);
+        if (candidates.length > 0) {
+            candidates.sort((a, b) => b.width - a.width);
+            return candidates[0].url;
+        }
+    }
+    return img.currentSrc || img.src;
+}
+
+function triggerGalleryItemOpen(galleryItem) {
+    const galleryGrid = galleryItem.closest('.gallery-grid');
+    if (!galleryGrid) return;
+
+    const items = Array.from(galleryGrid.querySelectorAll('.gallery-item')).filter(item => {
+        return window.getComputedStyle(item).display !== 'none';
+    });
+
+    galleryImages = items.map(item => {
+        const img = item.querySelector('img');
+        const titleEl = item.querySelector('.gallery-caption h3') || item.querySelector('h3');
+        const descEl = item.querySelector('.gallery-caption p') || item.querySelector('p');
+        return {
+            src: getFullResImageSrc(item, img),
+            alt: img.alt || '',
+            title: item.dataset.title || (titleEl ? titleEl.textContent.trim() : ''),
+            desc: item.dataset.desc || (descEl ? descEl.textContent.trim() : '')
+        };
+    });
+
+    const foundIndex = items.indexOf(galleryItem);
+    currentLightboxIndex = foundIndex !== -1 ? foundIndex : 0;
+    lightboxTriggerEl = galleryItem;
+    openLightbox(currentLightboxIndex);
+}
 
 document.addEventListener('click', function(e) {
     const galleryItem = e.target.closest('.gallery-item');
     if (galleryItem) {
-        const galleryGrid = galleryItem.closest('.gallery-grid');
-        if (galleryGrid) {
-            const items = Array.from(galleryGrid.querySelectorAll('.gallery-item')).filter(item => {
-                return window.getComputedStyle(item).display !== 'none';
-            });
-            galleryImages = items.map(item => {
-                const img = item.querySelector('img');
-                const titleEl = item.querySelector('.gallery-caption h3') || item.querySelector('h3');
-                const descEl = item.querySelector('.gallery-caption p') || item.querySelector('p');
-                return {
-                    src: item.dataset.highres || img.src,
-                    alt: img.alt || '',
-                    title: item.dataset.title || (titleEl ? titleEl.textContent.trim() : ''),
-                    desc: item.dataset.desc || (descEl ? descEl.textContent.trim() : '')
-                };
-            });
-            const foundIndex = items.indexOf(galleryItem);
-            currentLightboxIndex = foundIndex !== -1 ? foundIndex : 0;
-            openLightbox(currentLightboxIndex);
-        }
+        triggerGalleryItemOpen(galleryItem);
+    }
+});
+
+document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const galleryItem = e.target.closest('.gallery-item');
+    if (galleryItem) {
+        e.preventDefault();
+        triggerGalleryItemOpen(galleryItem);
+    }
+});
+
+window.addEventListener('popstate', function() {
+    const lightboxOverlay = document.getElementById('lightbox-overlay');
+    if (lightboxOverlay && lightboxOverlay.classList.contains('active')) {
+        lightboxHistoryPushed = false;
+        closeLightbox(true);
     }
 });
 
 function openLightbox(index) {
     if (index < 0) return;
     if (index >= galleryImages.length) return;
-    
+
     currentLightboxIndex = index;
-    
+
     let lightboxOverlay = document.getElementById('lightbox-overlay');
-    
+    const wasAlreadyOpen = !!(lightboxOverlay && lightboxOverlay.classList.contains('active'));
+
     if (!lightboxOverlay) {
         lightboxOverlay = document.createElement('div');
         lightboxOverlay.id = 'lightbox-overlay';
         lightboxOverlay.className = 'lightbox-overlay';
+        lightboxOverlay.setAttribute('role', 'dialog');
+        lightboxOverlay.setAttribute('aria-modal', 'true');
+        lightboxOverlay.setAttribute('aria-label', 'Gallery photo viewer');
         lightboxOverlay.innerHTML = `
             <div class="lightbox-modal">
-                <button class="lightbox-close" aria-label="Close" title="Close (ESC)">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <button type="button" class="lightbox-close" aria-label="Close photo viewer" title="Close (ESC)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <line x1="18" y1="6" x2="6" y2="18"></line>
                         <line x1="6" y1="6" x2="18" y2="18"></line>
                     </svg>
                 </button>
-                <button class="lightbox-prev" aria-label="Previous" title="Previous">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <button type="button" class="lightbox-prev" aria-label="Previous photo" title="Previous">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <polyline points="15 18 9 12 15 6"></polyline>
                     </svg>
                 </button>
                 <div class="lightbox-image-container">
                     <img class="lightbox-image" src="" alt="">
                 </div>
-                <button class="lightbox-next" aria-label="Next" title="Next">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <button type="button" class="lightbox-next" aria-label="Next photo" title="Next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <polyline points="9 18 15 12 9 6"></polyline>
                     </svg>
                 </button>
@@ -877,34 +928,55 @@ function openLightbox(index) {
                     <h4 id="lightboxTitle"></h4>
                     <p id="lightboxDesc"></p>
                 </div>
-                <div class="lightbox-counter">
+                <div class="lightbox-counter" aria-live="polite">
                     <span class="current">1</span> / <span class="total">1</span>
                 </div>
             </div>
         `;
         document.body.appendChild(lightboxOverlay);
-        
+
         // Event listeners
-        lightboxOverlay.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+        lightboxOverlay.querySelector('.lightbox-close').addEventListener('click', () => closeLightbox(false));
         lightboxOverlay.querySelector('.lightbox-prev').addEventListener('click', () => showPrevious());
         lightboxOverlay.querySelector('.lightbox-next').addEventListener('click', () => showNext());
-        
+
         lightboxOverlay.addEventListener('click', function(e) {
             if (e.target === lightboxOverlay) {
-                closeLightbox();
+                closeLightbox(false);
             }
         });
 
-        // Touch swipe support for mobile
+        // Single-finger touch swipe support (pinch-zoom safe)
         let touchStartX = 0;
-        let touchEndX = 0;
+        let touchStartY = 0;
+        let isSingleTouchSwipe = false;
+
         lightboxOverlay.addEventListener('touchstart', function(e) {
-            touchStartX = e.changedTouches[0].screenX;
+            if (e.touches.length === 1) {
+                isSingleTouchSwipe = true;
+                touchStartX = e.touches[0].screenX;
+                touchStartY = e.touches[0].screenY;
+            } else {
+                isSingleTouchSwipe = false;
+            }
         }, { passive: true });
+
+        lightboxOverlay.addEventListener('touchmove', function(e) {
+            if (e.touches.length > 1) {
+                isSingleTouchSwipe = false;
+            }
+        }, { passive: true });
+
         lightboxOverlay.addEventListener('touchend', function(e) {
-            touchEndX = e.changedTouches[0].screenX;
-            const diffX = touchEndX - touchStartX;
-            if (Math.abs(diffX) > 50) {
+            if (!isSingleTouchSwipe || e.touches.length > 0 || e.changedTouches.length !== 1) {
+                isSingleTouchSwipe = false;
+                return;
+            }
+            const diffX = e.changedTouches[0].screenX - touchStartX;
+            const diffY = e.changedTouches[0].screenY - touchStartY;
+            isSingleTouchSwipe = false;
+
+            if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY) * 1.2) {
                 if (diffX < 0) {
                     showNext();
                 } else {
@@ -913,17 +985,17 @@ function openLightbox(index) {
             }
         }, { passive: true });
     }
-    
+
     // Ensure keyboard listener is active whenever lightbox opens
     document.removeEventListener('keydown', handleLightboxKeyboard);
     document.addEventListener('keydown', handleLightboxKeyboard);
-    
+
     // Update image, caption and counter
     const img = lightboxOverlay.querySelector('.lightbox-image');
     const currentItem = galleryImages[index];
     img.src = currentItem.src;
     img.alt = currentItem.alt;
-    
+
     const captionBox = lightboxOverlay.querySelector('#lightboxCaptionBox');
     const titleEl = lightboxOverlay.querySelector('#lightboxTitle');
     const descEl = lightboxOverlay.querySelector('#lightboxDesc');
@@ -938,19 +1010,53 @@ function openLightbox(index) {
 
     lightboxOverlay.querySelector('.current').textContent = index + 1;
     lightboxOverlay.querySelector('.total').textContent = galleryImages.length;
-    
-    // Update nav buttons visibility
-    const lightboxOverlay_el = document.getElementById('lightbox-overlay');
-    lightboxOverlay_el.classList.add('active');
+
+    // Update nav buttons state
+    const prevBtn = lightboxOverlay.querySelector('.lightbox-prev');
+    const nextBtn = lightboxOverlay.querySelector('.lightbox-next');
+    if (prevBtn) prevBtn.disabled = index <= 0;
+    if (nextBtn) nextBtn.disabled = index >= galleryImages.length - 1;
+
+    lightboxOverlay.classList.add('active');
     document.body.style.overflow = 'hidden';
+
+    // Push history entry once on initial open so phone Back button closes lightbox
+    if (!wasAlreadyOpen) {
+        try {
+            if (!history.state || !history.state.jaitiLightboxOpen) {
+                history.pushState({ jaitiLightboxOpen: true }, '');
+                lightboxHistoryPushed = true;
+            }
+        } catch (err) {
+            lightboxHistoryPushed = false;
+        }
+        const closeBtn = lightboxOverlay.querySelector('.lightbox-close');
+        if (closeBtn) closeBtn.focus();
+    }
 }
 
-function closeLightbox() {
+function closeLightbox(fromPopState) {
     const lightboxOverlay = document.getElementById('lightbox-overlay');
     if (lightboxOverlay) {
         lightboxOverlay.classList.remove('active');
         document.body.style.overflow = '';
         document.removeEventListener('keydown', handleLightboxKeyboard);
+
+        if (!fromPopState && lightboxHistoryPushed) {
+            lightboxHistoryPushed = false;
+            try {
+                if (history.state && history.state.jaitiLightboxOpen) {
+                    history.back();
+                }
+            } catch (err) {
+                // Ignore history errors in restricted contexts
+            }
+        }
+
+        if (lightboxTriggerEl && typeof lightboxTriggerEl.focus === 'function') {
+            lightboxTriggerEl.focus();
+            lightboxTriggerEl = null;
+        }
     }
 }
 
@@ -967,14 +1073,29 @@ function showPrevious() {
 }
 
 function handleLightboxKeyboard(e) {
-    if (!document.getElementById('lightbox-overlay')?.classList.contains('active')) return;
-    
+    const lightboxOverlay = document.getElementById('lightbox-overlay');
+    if (!lightboxOverlay || !lightboxOverlay.classList.contains('active')) return;
+
     if (e.key === 'Escape') {
-        closeLightbox();
+        closeLightbox(false);
     } else if (e.key === 'ArrowRight') {
         showNext();
     } else if (e.key === 'ArrowLeft') {
         showPrevious();
+    } else if (e.key === 'Tab') {
+        const focusables = Array.from(
+            lightboxOverlay.querySelectorAll('button:not([disabled])')
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
     }
 }
 
@@ -1127,4 +1248,163 @@ function throttle(func, limit) {
         }
     }
 })();
+
+// ==========================================================
+// COOKIE-FREE, DPDP-COMPLIANT DAILY VISITOR COUNTER
+// Stores only aggregated daily counts (no cookies, no IPs, no PII)
+// ==========================================================
+(function initPrivacyFriendlyVisitorCounter() {
+    const rawPath = (window.location.pathname || '/').toLowerCase();
+
+    // Never track admin pages
+    if (/admin-dashboard|admin-login/.test(rawPath)) return;
+
+    // Skip offline browsers and known automated crawlers/bots
+    if (navigator.onLine === false) return;
+    const ua = navigator.userAgent || '';
+    if (/bot|crawl|spider|slurp|mediapartners|headless|lighthouse|pagespeed|preview/i.test(ua)) return;
+
+    function getIstDayKey() {
+        try {
+            const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: 'Asia/Kolkata',
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit'
+            }).formatToParts(new Date());
+            const y = parts.find(p => p.type === 'year')?.value;
+            const m = parts.find(p => p.type === 'month')?.value;
+            const d = parts.find(p => p.type === 'day')?.value;
+            if (y && m && d) return `${y}-${m}-${d}`;
+        } catch (e) {}
+        return new Date(Date.now() + 5.5 * 3600 * 1000).toISOString().slice(0, 10);
+    }
+
+    function getPageSlug(pathname) {
+        const file = pathname.split('/').pop() || 'index.html';
+        const map = {
+            '': 'home',
+            'index.html': 'home',
+            'about.html': 'about',
+            'programs.html': 'programs',
+            'gallery.html': 'gallery',
+            'volunteer.html': 'volunteer',
+            'contact.html': 'contact',
+            'support.html': 'support',
+            'youtube.html': 'youtube',
+            'sadak-kinare-wala-school.html': 'story_en',
+            'sadak-kinare-wala-school-hindi.html': 'story_hi',
+            'privacy-policy.html': 'privacy',
+            'terms-and-conditions.html': 'terms',
+            'child-safety-policy.html': 'child_safety'
+        };
+        return map[file] || 'other';
+    }
+
+    function getDeviceField() {
+        const w = window.innerWidth || screen.width || 1024;
+        if (/ipad|tablet|playbook|silk/i.test(ua) || (w >= 640 && w <= 1024 && /android/i.test(ua))) {
+            return 'deviceTablet';
+        }
+        if (/mobi|iphone|ipod|android|blackberry|iemobile|opera mini/i.test(ua) || w < 640) {
+            return 'deviceMobile';
+        }
+        return 'deviceDesktop';
+    }
+
+    function getReferrerField() {
+        const ref = document.referrer || '';
+        if (!ref) return 'refDirect';
+        try {
+            const host = new URL(ref).hostname.toLowerCase();
+            if (!host || host === window.location.hostname.toLowerCase() || host.endsWith('jaiti.in')) {
+                return 'refDirect';
+            }
+            if (/google\.|bing\.|duckduckgo\.|yahoo\.|search\./.test(host)) {
+                return 'refGoogle';
+            }
+            if (/instagram\.|facebook\.|fb\.|youtube\.|youtu\.be|whatsapp\.|wa\.me|linkedin\.|twitter\.|x\.com|t\.co/.test(host)) {
+                return 'refSocial';
+            }
+            return 'refOther';
+        } catch (e) {
+            return 'refDirect';
+        }
+    }
+
+    function recordVisit() {
+        if (document.visibilityState === 'prerender') return;
+
+        const dayKey = getIstDayKey();
+        const pageSlug = getPageSlug(rawPath);
+        const docPath = `projects/jaiti-foundation-3b174/databases/(default)/documents/daily-updates/visitor_day_${dayKey}`;
+
+        // Session-scoped unique visit flag (clears automatically when tab closes; zero cookies)
+        let isNewSessionToday = true;
+        try {
+            const sessionFlagKey = `jaiti_visit_session_${dayKey}`;
+            if (sessionStorage.getItem(sessionFlagKey)) {
+                isNewSessionToday = false;
+            } else {
+                sessionStorage.setItem(sessionFlagKey, '1');
+            }
+        } catch (e) {
+            isNewSessionToday = true;
+        }
+
+        const fieldTransforms = [
+            { fieldPath: 'totalViews', increment: { integerValue: '1' } },
+            { fieldPath: `page_${pageSlug}`, increment: { integerValue: '1' } }
+        ];
+
+        if (isNewSessionToday) {
+            fieldTransforms.push(
+                { fieldPath: 'uniqueSessions', increment: { integerValue: '1' } },
+                { fieldPath: getDeviceField(), increment: { integerValue: '1' } },
+                { fieldPath: getReferrerField(), increment: { integerValue: '1' } }
+            );
+        }
+
+        const commitPayload = {
+            writes: [
+                {
+                    update: {
+                        name: docPath,
+                        fields: {
+                            recordType: { stringValue: 'site_visitor_daily' },
+                            dayKey: { stringValue: dayKey },
+                            updatedAtMs: { integerValue: String(Date.now()) }
+                        }
+                    },
+                    updateMask: {
+                        fieldPaths: ['recordType', 'dayKey', 'updatedAtMs']
+                    },
+                    updateTransforms: fieldTransforms
+                }
+            ]
+        };
+
+        fetch('https://firestore.googleapis.com/v1/projects/jaiti-foundation-3b174/databases/(default)/documents:commit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(commitPayload),
+            keepalive: true
+        }).catch(() => {});
+    }
+
+    function scheduleVisitRecord() {
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(() => recordVisit(), { timeout: 2500 });
+        } else {
+            setTimeout(recordVisit, 1200);
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', scheduleVisitRecord, { once: true });
+    } else {
+        scheduleVisitRecord();
+    }
+})();
+
 

@@ -54,7 +54,7 @@
     <meta name="twitter:image" content="https://jaiti.in/images/logo.webp">
 
     <!-- ===== Extra SEO ===== -->
-    <meta name="keywords" content="जयति, जयति फाउंडेशन, जयति एनजीओ, जयति जयपुर, Jaiti, Jaiti Foundation, jaiti.in, Sadak Kinare Wala School, सड़क किनारे वाला स्कूल, Sadak Kinare Wala School Jaipur, child education NGO Jaipur, free education NGO Jaipur, NGO underprivileged children Jaipur, Jagatpura NGO, volunteer teaching Jaipur, teach underprivileged children Jaipur, education support Pratap Nagar, free classes underprivileged children Jaipur, NGO Mahal Road Jagatpura">
+    <meta name="keywords" content="Jaiti Foundation, जयति फाउंडेशन, jaiti.in, Sadak Kinare Wala School, सड़क किनारे वाला स्कूल, child education NGO Jaipur">
     <meta name="author" content="Jaiti Foundation">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://jaiti.in/">
@@ -157,24 +157,8 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="support.css">
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- ===== GOOGLE ANALYTICS SETUP =====
-         STEPS TO ACTIVATE:
-         1. Go to analytics.google.com
-         2. Create account → Add property for jaiti.in
-         3. Get your Measurement ID (looks like: G-XXXXXXXXXX)
-         4. Replace BOTH occurrences of G-XXXXXXXXXX below with your real ID
-         5. Uncomment the script lines
-    -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDSW3Y66RZ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XDSW3Y66RZ');
-    </script>
+    <link rel="stylesheet" href="fonts.css">
+
 </head>
 
 <body>
@@ -193,18 +177,11 @@
             </div>
         </a>
 
-        <!-- Mobile Action Group: Direct Support CTA + Hamburger -->
-        <div class="nav-actions-mobile-group">
-            <button type="button" class="mobile-header-support-btn open-support-modal" aria-label="Support Now">
-                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                <span>Support Now</span>
-            </button>
-            <button class="mobile-menu-btn" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+        <button class="mobile-menu-btn" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
         <ul class="nav-links">
             <li><a href="programs.html">Programs</a></li>
@@ -219,6 +196,13 @@
                 </button>
             </li>
         </ul>
+
+        <!-- ===== NAVBAR: Call Button ===== -->
+        <div class="nav-contact-btns">
+            <a href="tel:+916367916384" class="nav-call-btn" aria-label="Call us" data-tooltip="Call Us">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 5.72 5.72l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.03z"/></svg>
+            </a>
+        </div>
     </div>
 </nav>
 
@@ -336,7 +320,7 @@
             <span class="section-label">Our Purpose</span>
             <h2>Why Jaiti Foundation Exists</h2>
             <p class="section-description">
-                Jaiti Foundation is a child education NGO in Jaipur working with underserved communities to include, educate, and empower every child. Based near Radha Rani Circle, Mahal Road, Jagatpura, Jaipur, we serve families from Jagatpura, Pratap Nagar, and nearby areas with free education, moral learning, and holistic support.
+                Jaiti Foundation is a child education NGO in Jaipur working with underserved communities to include, educate, and empower every child. Based near Radha Rani Circle on Mahal Road, Jagatpura, we serve families across nearby neighborhoods with free education, moral learning, and holistic support.
             </p>
         </div>
 
@@ -402,9 +386,9 @@
         <div class="section-header text-center">
             <span class="section-label">Our Work</span>
             <h2>How We Make a Difference</h2>
-            <h3 style="font-size: 1.35rem; margin-top: 1rem; color: #0B508D;">Our Impact in Jagatpura &amp; Surrounding Communities</h3>
+            <h3 style="font-size: 1.35rem; margin-top: 1rem; color: #0B508D;">Our Impact in Local Jaipur Communities</h3>
             <p class="section-description" style="margin-top: 0.5rem;">
-                Jaiti Foundation operates in the underserved communities of Jagatpura and nearby areas, serving families where access to quality education is limited. Our hyperlocal approach ensures we understand and address the specific needs of each neighborhood, providing tailored support to every child. Today, 100+ children learn with us daily and more than 250 children have been positively impacted since 2024.
+                Jaiti Foundation operates directly inside underserved neighborhoods where access to quality education is limited. Our hyperlocal approach ensures we understand and address the specific needs of each family, providing tailored support to every child. Today, 100+ children learn with us daily and more than 250 children have been positively impacted since 2024.
             </p>
         </div>
 

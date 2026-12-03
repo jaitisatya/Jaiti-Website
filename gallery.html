@@ -25,29 +25,16 @@
     <meta name="twitter:image" content="https://jaiti.in/images/photo6.webp">
 
     <!-- ===== Extra SEO ===== -->
-    <meta name="keywords" content="जयति, जयति फाउंडेशन, जयति एनजीओ, Sadak Kinare Wala School, सड़क किनारे वाला स्कूल, Jaiti Foundation gallery, NGO photos Jaipur, children education photos, Jagatpura Jaipur NGO, underprivileged children learning">
+    <meta name="keywords" content="Jaiti Foundation gallery, Jaipur child education photos, community classes">
     <meta name="author" content="Jaiti Foundation">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://jaiti.in/gallery.html">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="support.css">
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <!-- ===== GOOGLE ANALYTICS SETUP =====
-         Go to: analytics.google.com
-         Create property for jaiti.in
-         Replace G-XXXXXXXXXX with your Measurement ID in BOTH places below
-    -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDSW3Y66RZ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XDSW3Y66RZ');
-    </script>
-    <script type="application/ld+json">
+    <link rel="stylesheet" href="fonts.css">
+
+<script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "ImageGallery",
@@ -114,18 +101,11 @@
             </div>
         </a>
 
-        <!-- Mobile Action Group: Direct Support CTA + Hamburger -->
-        <div class="nav-actions-mobile-group">
-            <button type="button" class="mobile-header-support-btn open-support-modal" aria-label="Support Now">
-                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                <span>Support Now</span>
-            </button>
-            <button class="mobile-menu-btn" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+        <button class="mobile-menu-btn" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
         <ul class="nav-links">
             <li><a href="programs.html">Programs</a></li>
@@ -168,82 +148,184 @@
 <section class="section gallery-section">
     <div class="container">
         <!-- Category Filter Tabs -->
-        <div class="gallery-filter-bar" id="galleryFilterBar">
-            <button type="button" class="gallery-filter-btn active" data-filter="all">All Moments</button>
-            <button type="button" class="gallery-filter-btn" data-filter="Education">Education & Classes</button>
-            <button type="button" class="gallery-filter-btn" data-filter="Activities">Activities & Sports</button>
-            <button type="button" class="gallery-filter-btn" data-filter="Nutrition">Nutritious Meals</button>
-            <button type="button" class="gallery-filter-btn" data-filter="Celebrations">Celebrations</button>
-            <button type="button" class="gallery-filter-btn" data-filter="Community">Community Outreach</button>
+        <div class="gallery-filter-bar" id="galleryFilterBar" role="group" aria-label="Filter gallery by category">
+            <button type="button" class="gallery-filter-btn active" data-filter="all" aria-pressed="true">All Moments</button>
+            <button type="button" class="gallery-filter-btn" data-filter="Education" aria-pressed="false">Education &amp; Classes</button>
+            <button type="button" class="gallery-filter-btn" data-filter="Activities" aria-pressed="false">Activities &amp; Sports</button>
+            <button type="button" class="gallery-filter-btn" data-filter="Nutrition" aria-pressed="false">Nutritious Meals</button>
+            <button type="button" class="gallery-filter-btn" data-filter="Celebrations" aria-pressed="false">Celebrations</button>
+            <button type="button" class="gallery-filter-btn" data-filter="Community" aria-pressed="false">Community Outreach</button>
         </div>
 
         <div class="gallery-grid" id="galleryGrid">
-            <div class="gallery-item">
-                <img src="images/photo1.webp" alt="Jaiti Foundation - Underprivileged children education program Jaipur" width="750" height="500" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Free Education Program" data-category="Education" data-title="Free Education Program" data-desc="Underprivileged children education program and daily foundational learning in Jagatpura, Jaipur.">
+                <img src="images/thumbs/photo1.webp" srcset="images/thumbs/photo1.webp 640w, images/photo1.webp 750w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Free Education Program — children attending daily foundational learning classes at Jaiti Foundation in Jagatpura, Jaipur" width="640" height="427" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Free Education Program</h3>
+                        <p>Underprivileged children education program and daily foundational learning in Jagatpura, Jaipur.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo2.webp" alt="Jaiti Foundation - Free education and development for children Jaipur" width="750" height="423" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Child Development and Growth" data-category="Education" data-title="Child Development &amp; Growth" data-desc="Free schooling, emotional growth, and moral character building for underprivileged children in Jaipur.">
+                <img src="images/thumbs/photo2.webp" srcset="images/thumbs/photo2.webp 640w, images/photo2.webp 750w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Child Development and Growth — students building academic skills and moral character at Jaiti Foundation" width="640" height="361" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Child Development &amp; Growth</h3>
+                        <p>Free schooling, emotional growth, and moral character building for underprivileged children in Jaipur.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo3.webp" alt="Jaiti Foundation - Children learning and growth program Jaipur" width="1157" height="783" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Classroom Activities and Joy" data-category="Education" data-title="Classroom Activities &amp; Joy" data-desc="Interactive learning sessions where every child participates with curiosity and confidence.">
+                <img src="images/thumbs/photo3.webp" srcset="images/thumbs/photo3.webp 640w, images/photo3.webp 1157w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Classroom Activities and Joy — children actively participating in interactive study sessions at Jaiti Foundation" width="640" height="433" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Classroom Activities &amp; Joy</h3>
+                        <p>Interactive learning sessions where every child participates with curiosity and confidence.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo4.webp" alt="Jaiti Foundation - Educational initiatives for underprivileged children Jaipur" width="534" height="800" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Individual Academic Mentoring" data-category="Education" data-title="Individual Academic Mentoring" data-desc="Volunteer teachers giving personalized attention to help students master reading and basic math.">
+                <img src="images/thumbs/photo4.webp" srcset="images/thumbs/photo4.webp 427w, images/photo4.webp 534w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Individual Academic Mentoring — volunteer mentor guiding a student in reading and basic mathematics" width="427" height="640" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Individual Academic Mentoring</h3>
+                        <p>Volunteer teachers giving personalized attention to help students master reading and basic math.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo5.webp" alt="Jaiti Foundation - Community education and social welfare Jaipur" width="750" height="423" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Community Social Welfare" data-category="Community" data-title="Community Social Welfare" data-desc="Empowering families and surrounding communities through awareness and educational outreach.">
+                <img src="images/thumbs/photo5.webp" srcset="images/thumbs/photo5.webp 640w, images/photo5.webp 750w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Community Social Welfare — Jaiti Foundation team conducting educational outreach with local families" width="640" height="361" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Community Social Welfare</h3>
+                        <p>Empowering families and surrounding communities through awareness and educational outreach.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo6.webp" alt="Jaiti Foundation - Children's education and development center Jaipur" width="750" height="423" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Education Center Moments" data-category="Education" data-title="Education Center Moments" data-desc="Safe, nurturing learning environment created for children in Jagatpura community center.">
+                <img src="images/thumbs/photo6.webp" srcset="images/thumbs/photo6.webp 640w, images/photo6.webp 750w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Education Center Moments — children studying together in a welcoming open-air class in Jagatpura" width="640" height="361" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Education Center Moments</h3>
+                        <p>Safe, nurturing learning environment created for children in Jagatpura community center.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo7.webp" alt="Jaiti Foundation - Free education session for children in Jagatpura, Jaipur" width="534" height="800" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Daily Teaching Drive" data-category="Education" data-title="Daily Teaching Drive" data-desc="Dedicated evening study sessions providing consistent learning opportunities.">
+                <img src="images/thumbs/photo7.webp" srcset="images/thumbs/photo7.webp 427w, images/photo7.webp 534w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Daily Teaching Drive — evening study session supporting underprivileged students in Jagatpura, Jaipur" width="427" height="640" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Daily Teaching Drive</h3>
+                        <p>Dedicated evening study sessions providing consistent learning opportunities.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo8.webp" alt="Jaiti Foundation - Children's learning and activities Jaipur" width="750" height="311" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Creative Arts and Sports" data-category="Activities" data-title="Creative Arts &amp; Sports" data-desc="Holistic development with indoor games, art, and creative expression activities.">
+                <img src="images/thumbs/photo8.webp" srcset="images/thumbs/photo8.webp 640w, images/photo8.webp 750w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Creative Arts and Sports — children enjoying creative expression, drawing, and group games" width="640" height="265" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Creative Arts &amp; Sports</h3>
+                        <p>Holistic development with indoor games, art, and creative expression activities.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo9.webp" alt="Jaiti Foundation - Education for underprivileged communities Jaipur" width="750" height="279" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Underprivileged Community Support" data-category="Community" data-title="Underprivileged Community Support" data-desc="Bridging the educational gap for migrant and slum community children in Jaipur.">
+                <img src="images/thumbs/photo9.webp" srcset="images/thumbs/photo9.webp 640w, images/photo9.webp 750w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Underprivileged Community Support — Jaiti Foundation volunteers reaching migrant community children in Jaipur" width="640" height="238" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Underprivileged Community Support</h3>
+                        <p>Bridging the educational gap for migrant and slum community children in Jaipur.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo10.webp" alt="Jaiti Foundation - Youth development and education program Jaipur" width="750" height="358" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Youth Development Initiatives" data-category="Activities" data-title="Youth Development Initiatives" data-desc="Building confidence, discipline, and civic values for a brighter tomorrow.">
+                <img src="images/thumbs/photo10.webp" srcset="images/thumbs/photo10.webp 640w, images/photo10.webp 750w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Youth Development Initiatives — students participating in confidence and value-building activities" width="640" height="305" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Youth Development Initiatives</h3>
+                        <p>Building confidence, discipline, and civic values for a brighter tomorrow.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo11.webp" alt="Jaiti Foundation - Children education and wellness initiatives Jaipur" width="750" height="422" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Nutrition and Healthy Meals" data-category="Nutrition" data-title="Nutrition &amp; Healthy Meals" data-desc="Wholesome nutritious snacks and clean drinking water provided after daily study hours.">
+                <img src="images/thumbs/photo11.webp" srcset="images/thumbs/photo11.webp 640w, images/photo11.webp 750w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Nutrition and Healthy Meals — children receiving nutritious snacks and clean drinking water after class" width="640" height="360" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Nutrition &amp; Healthy Meals</h3>
+                        <p>Wholesome nutritious snacks and clean drinking water provided after daily study hours.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo12.webp" alt="Jaiti Foundation - Community outreach and education programs Jaipur" width="739" height="451" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Community Outreach and Guidance" data-category="Community" data-title="Community Outreach &amp; Guidance" data-desc="Engaging with parents to promote the importance of regular education for boys and girls.">
+                <img src="images/thumbs/photo12.webp" srcset="images/thumbs/photo12.webp 640w, images/photo12.webp 739w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Community Outreach and Guidance — connecting with parents to encourage regular school attendance" width="640" height="391" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Community Outreach &amp; Guidance</h3>
+                        <p>Engaging with parents to promote the importance of regular education for boys and girls.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo13.webp" alt="Jaiti Foundation - Free schooling and child welfare programs Jaipur" width="1704" height="959" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Celebrations and Special Drives" data-category="Celebrations" data-title="Celebrations &amp; Special Drives" data-desc="Festivals, distribution of books, stationery kits, and school supplies.">
+                <img src="images/thumbs/photo13.webp" srcset="images/thumbs/photo13.webp 640w, images/photo13.webp 1704w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Celebrations and Special Drives — students celebrating festivals and receiving books and stationery kits" width="640" height="360" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Celebrations &amp; Special Drives</h3>
+                        <p>Festivals, distribution of books, stationery kits, and school supplies.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo14.webp" alt="Jaiti Foundation - Educational support for underprivileged children Jaipur" width="1280" height="720" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Moral Education and Civic Sense" data-category="Education" data-title="Moral Education &amp; Civic Sense" data-desc="Teaching hygiene, respect, kindness, and national civic responsibility.">
+                <img src="images/thumbs/photo14.webp" srcset="images/thumbs/photo14.webp 640w, images/photo14.webp 1280w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Moral Education and Civic Sense — children learning good hygiene, respect, and civic responsibility" width="640" height="360" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Moral Education &amp; Civic Sense</h3>
+                        <p>Teaching hygiene, respect, kindness, and national civic responsibility.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo15.webp" alt="Jaiti Foundation - Children's development and learning initiatives Jaipur" width="2472" height="1141" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Group Learning and Teamwork" data-category="Activities" data-title="Group Learning &amp; Teamwork" data-desc="Fostering teamwork, friendship, and collective growth among bright young minds.">
+                <img src="images/thumbs/photo15.webp" srcset="images/thumbs/photo15.webp 640w, images/photo15.webp 2472w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Group Learning and Teamwork — children collaborating together during a group activity at Jaiti Foundation" width="640" height="295" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Group Learning &amp; Teamwork</h3>
+                        <p>Fostering teamwork, friendship, and collective growth among bright young minds.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo16.webp" alt="Jaiti Foundation - Community education and youth programs Jaipur" width="1280" height="670" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Evening Study Circle" data-category="Community" data-title="Evening Study Circle" data-desc="Community education and youth development program bringing meaningful change.">
+                <img src="images/thumbs/photo16.webp" srcset="images/thumbs/photo16.webp 640w, images/photo16.webp 1280w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Evening Study Circle — community study circle bringing children and mentors together in Jaipur" width="640" height="335" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Evening Study Circle</h3>
+                        <p>Community education and youth development program bringing meaningful change.</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="gallery-item">
-                <img src="images/photo17.webp" alt="Jaiti Foundation - Education and social welfare for children Jaipur" width="2157" height="1214" loading="lazy" decoding="async">
+            <div class="gallery-item" role="button" tabindex="0" aria-label="View photo: Bright Smiles and Future Dreams" data-category="Education" data-title="Bright Smiles &amp; Future Dreams" data-desc="Transforming young lives through continuous love, care, and quality free education.">
+                <img src="images/thumbs/photo17.webp" srcset="images/thumbs/photo17.webp 640w, images/photo17.webp 2157w" sizes="(max-width: 480px) 46vw, (max-width: 768px) 33vw, 350px" alt="Bright Smiles and Future Dreams — smiling students of Jaiti Foundation's free education initiative" width="640" height="360" loading="lazy" decoding="async">
+                <div class="gallery-overlay">
+                    <div class="gallery-caption">
+                        <h3>Bright Smiles &amp; Future Dreams</h3>
+                        <p>Transforming young lives through continuous love, care, and quality free education.</p>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -315,6 +397,15 @@
                 <a href="contact.html" class="btn btn-secondary btn-large">Get in Touch</a>
             </div>
         </div>
+    </div>
+</section>
+
+<!-- ================= PHOTO PRIVACY NOTICE ================= -->
+<section style="background: #f8fafc; padding: 1.5rem 0; border-top: 1px solid #e2e8f0; text-align: center;">
+    <div class="container">
+        <p style="font-size: 0.85rem; color: #64748b; margin: 0; line-height: 1.5;">
+            📸 All photographs and memories on this gallery are shared respectfully with parental or guardian consent in accordance with our <a href="child-safety-policy.html" style="color: #0B508D; text-decoration: underline;">Child Safety Policy</a>. For any photo privacy inquiry or removal request, please contact us at <a href="mailto:jaitifoundation@gmail.com" style="color: #0B508D; font-weight: 600;">jaitifoundation@gmail.com</a>.
+        </p>
     </div>
 </section>
 
@@ -503,6 +594,9 @@
             dynamicPhotos.forEach(p => {
                 const item = document.createElement('div');
                 item.className = 'gallery-item dynamic-gallery-item';
+                item.setAttribute('role', 'button');
+                item.setAttribute('tabindex', '0');
+                item.setAttribute('aria-label', 'View photo: ' + (p.title || 'Jaiti Foundation moment'));
                 item.dataset.category = p.category || 'Education';
                 item.dataset.title = p.title || '';
                 item.dataset.desc = p.description || '';
@@ -548,8 +642,12 @@
             const btn = e.target.closest('.gallery-filter-btn');
             if (!btn) return;
 
-            filterBar.querySelectorAll('.gallery-filter-btn').forEach(b => b.classList.remove('active'));
+            filterBar.querySelectorAll('.gallery-filter-btn').forEach(b => {
+                b.classList.remove('active');
+                b.setAttribute('aria-pressed', 'false');
+            });
             btn.classList.add('active');
+            btn.setAttribute('aria-pressed', 'true');
 
             const filter = btn.dataset.filter;
             const items = document.querySelectorAll('#galleryGrid .gallery-item');

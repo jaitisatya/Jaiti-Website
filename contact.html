@@ -21,7 +21,7 @@
     <meta name="twitter:title" content="Contact Jaiti Foundation (जयति फाउंडेशन) | NGO in Jagatpura Jaipur">
     <meta name="twitter:description" content="Get in touch with Jaiti Foundation (जयति फाउंडेशन). Contact us to volunteer, collaborate, or learn more about our free education and community support work in Jagatpura, Pratap Nagar, and nearby Jaipur communities.">
     <meta name="twitter:image" content="https://jaiti.in/images/logo.webp">
-    <meta name="keywords" content="जयति, जयति फाउंडेशन, जयति एनजीओ, Sadak Kinare Wala School, सड़क किनारे वाला स्कूल, contact Jaiti Foundation, NGO Jagatpura Jaipur, volunteer inquiry, free education NGO contact, jaitifoundation@gmail.com, Mahal Road Jaipur">
+    <meta name="keywords" content="contact Jaiti Foundation, Jaipur child education NGO, volunteer inquiry">
     <meta name="author" content="Jaiti Foundation">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://jaiti.in/contact.html">
@@ -30,9 +30,7 @@
     <link rel="stylesheet" href="support.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/css/intlTelInput.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts.css">
 
     <style>
         .iti { width: 100%; display: block; }
@@ -79,19 +77,8 @@
         .iti__selected-flag { border-radius: 10px 0 0 10px; padding: 0 10px; }
         @media (max-width: 480px) { .iti__country-list { width: 280px !important; } }
     </style>
-    <!-- ===== GOOGLE ANALYTICS SETUP =====
-         Go to: analytics.google.com
-         Create property for jaiti.in
-         Replace G-XXXXXXXXXX with your Measurement ID in BOTH places below
-    -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XDSW3Y66RZ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-XDSW3Y66RZ');
-    </script>
-    <!-- ===== Local SEO: JSON-LD Schema Markup ===== -->
+
+<!-- ===== Local SEO: JSON-LD Schema Markup ===== -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -173,16 +160,13 @@
                 <span class="logo-hi">जयति फाउंडेशन</span>
             </div>
         </a>
-        <!-- Mobile Action Group: Direct Support CTA + Hamburger -->
-        <div class="nav-actions-mobile-group">
-            <button type="button" class="mobile-header-support-btn open-support-modal" aria-label="Support Now">
-                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                <span>Support Now</span>
-            </button>
-            <button class="mobile-menu-btn" aria-label="Toggle menu">
-                <span></span><span></span><span></span>
-            </button>
-        </div>
+
+        <button class="mobile-menu-btn" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
         <ul class="nav-links">
             <li><a href="programs.html">Programs</a></li>
             <li><a href="gallery.html">Gallery</a></li>
@@ -395,7 +379,7 @@
                 </div>
                 <h3>For Partners</h3>
                 <p>Organizations and businesses interested in collaborating to expand our impact and reach more children.</p>
-                <a href="#contact-form-section" class="info-link">Discuss Partnership →</a>
+                <a href="#contact-form-section" class="info-link" id="discussPartnershipLink">Discuss Partnership →</a>
             </div>
             <div class="info-card">
                 <div class="info-icon">
@@ -671,6 +655,14 @@
 
 <script src="script.js" defer></script>
 <script src="support-modal.js" defer></script>
+<script>
+    document.getElementById('discussPartnershipLink')?.addEventListener('click', function() {
+        const subjectSelect = document.getElementById('subject');
+        if (subjectSelect) {
+            subjectSelect.value = 'partnership';
+        }
+    });
+</script>
 
 </body>
 </html>

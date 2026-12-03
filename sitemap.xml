@@ -73,4 +73,16 @@
     <priority>0.5</priority>
     <changefreq>yearly</changefreq>
   </url>
+  <url>
+    <loc>https://jaiti.in/terms-and-conditions.html</loc>
+    <lastmod>2026-11-24</lastmod>
+    <priority>0.5</priority>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
+    <loc>https://jaiti.in/child-safety-policy.html</loc>
+    <lastmod>2026-11-24</lastmod>
+    <priority>0.5</priority>
+    <changefreq>yearly</changefreq>
+  </url>
 </urlset>
