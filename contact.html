@@ -3,11 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Contact Jaiti Foundation (जयति फाउंडेशन) | NGO in Jagatpura Jaipur</title>
     <meta name="description" content="Contact Jaiti Foundation (जयति फाउंडेशन) on Mahal Road, Jagatpura, Jaipur. Reach us to volunteer, collaborate, or support free education for underprivileged children in Jagatpura, Pratap Nagar, and nearby Jaipur communities.">
     
+    <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/webp" href="images/logo.webp" sizes="32x32">
-    <link rel="apple-touch-icon" href="images/logo.webp">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0B508D">
     <!-- ===== SEO & Open Graph Tags ===== -->
     <meta property="og:title" content="Contact Jaiti Foundation (जयति फाउंडेशन) | NGO in Jagatpura Jaipur">
@@ -28,16 +31,38 @@
 
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="support.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/css/intlTelInput.css">
 
     <link rel="stylesheet" href="fonts.css">
 
     <style>
-        .iti { width: 100%; display: block; }
+        .phone-input-group {
+            display: flex;
+            align-items: stretch;
+            gap: 0.5rem;
+            width: 100%;
+        }
+        #countryCode {
+            flex: 0 0 auto;
+            width: 130px;
+            padding: 0.85rem 0.65rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+            background: #f8fafc;
+            cursor: pointer;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            outline: none;
+            box-sizing: border-box;
+        }
+        #countryCode:focus { border-color: #1e40af; box-shadow: 0 0 0 3px rgba(30,64,175,0.1); }
 
         #phone {
+            flex: 1 1 auto;
+            min-width: 0;
             width: 100%;
-            padding: 0.85rem 1rem 0.85rem 3.6rem;
+            padding: 0.85rem 1rem;
             border: 2px solid #e2e8f0;
             border-radius: 10px;
             font-size: 1rem;
@@ -63,19 +88,9 @@
             font-family: 'Inter', sans-serif;
         }
         .phone-error.show { display: block; }
-
-        .iti__country-list {
-            font-family: 'Inter', sans-serif;
-            font-size: 0.9rem;
-            border-radius: 10px;
-            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
-            border: 1px solid #e2e8f0;
-            max-height: 230px;
-            z-index: 9999;
+        @media (max-width: 480px) {
+            #countryCode { width: 112px; font-size: 0.88rem; padding: 0.85rem 0.45rem; }
         }
-        .iti__country.iti__highlight { background: #eff6ff; }
-        .iti__selected-flag { border-radius: 10px 0 0 10px; padding: 0 10px; }
-        @media (max-width: 480px) { .iti__country-list { width: 280px !important; } }
     </style>
 
 <!-- ===== Local SEO: JSON-LD Schema Markup ===== -->
@@ -283,6 +298,7 @@
                     <input type="hidden" name="_subject" value="New message from Jaiti Foundation website">
                     <input type="hidden" name="_replyto" value="">
                     <input type="hidden" name="phone" id="phoneHidden">
+                    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;">
 
                     <div class="form-group">
                         <label for="name">Full Name</label>
@@ -294,13 +310,29 @@
                         <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
                     </div>
 
-                    <!-- ===== INTERNATIONAL PHONE INPUT ===== -->
+                    <!-- ===== LIGHTWEIGHT COUNTRY-CODE PHONE INPUT ===== -->
                     <div class="form-group">
                         <label for="phone">
                             Phone Number
                             <span style="color:#94a3b8;font-weight:400;font-size:0.9em;">(Optional)</span>
                         </label>
-                        <input type="tel" id="phone" autocomplete="tel" placeholder="Enter 10-digit number">
+                        <div class="phone-input-group">
+                            <select id="countryCode" aria-label="Country dial code">
+                                <option value="in|91" selected>IN (+91)</option>
+                                <option value="us|1">US/CA (+1)</option>
+                                <option value="gb|44">UK (+44)</option>
+                                <option value="ae|971">UAE (+971)</option>
+                                <option value="au|61">AU (+61)</option>
+                                <option value="sg|65">SG (+65)</option>
+                                <option value="de|49">DE (+49)</option>
+                                <option value="np|977">NP (+977)</option>
+                                <option value="bd|880">BD (+880)</option>
+                                <option value="nz|64">NZ (+64)</option>
+                                <option value="za|27">ZA (+27)</option>
+                                <option value="other|">Other (+)</option>
+                            </select>
+                            <input type="tel" id="phone" autocomplete="tel-national" inputmode="numeric" placeholder="Enter 10-digit number">
+                        </div>
                         <span class="phone-hint" id="phoneHint"></span>
                         <span class="phone-error" id="phoneError"></span>
                     </div>
@@ -495,42 +527,54 @@
 
 <!-- ================= FLOATING BUTTONS ================= -->
 
-<!-- ===== intl-tel-input JS ===== -->
-<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/intlTelInput.min.js"></script>
-
 <script>
 // =====================================================
-// PHONE INPUT CONTROLLER — Country rules & formatting
-// Form validation and AJAX submit are exclusively handled
-// by script.js (Single Source of Truth).
+// ZERO-DEPENDENCY PHONE INPUT CONTROLLER (+91 & Top Countries)
+// Exposes lightweight window.iti adapter for script.js validation.
 // =====================================================
 (function () {
-    var phoneInput = document.getElementById('phone');
-    var hintEl     = document.getElementById('phoneHint');
-    if (!phoneInput) return;
+    var phoneInput    = document.getElementById('phone');
+    var countrySelect = document.getElementById('countryCode');
+    var hintEl        = document.getElementById('phoneHint');
+    if (!phoneInput || !countrySelect) return;
 
-    // Initialize intl-tel-input v18.1.1
-    var iti = window.intlTelInput(phoneInput, {
-        initialCountry:        'in',
-        preferredCountries:    ['in', 'us', 'gb', 'ae', 'au', 'ca', 'sg', 'pk', 'bd', 'nz', 'za'],
-        separateDialCode:      true,
-        nationalMode:          false,
-        autoPlaceholder:       'polite',
-        placeholderNumberType: 'MOBILE',
-        utilsScript:           'https://cdn.jsdelivr.net/npm/intl-tel-input@18.1.1/build/js/utils.js'
-    });
-    window.iti = iti;
+    function getSelectedCountryData() {
+        var parts = (countrySelect.value || 'in|91').split('|');
+        return {
+            iso2: (parts[0] || 'in').toLowerCase(),
+            dialCode: parts[1] || ''
+        };
+    }
 
-    // Update hint & input attributes based on country
+    // Adapter compatible with script.js form validation & E.164 sync
+    window.iti = {
+        getSelectedCountryData: getSelectedCountryData,
+        getNumber: function () {
+            var val = phoneInput.value.trim();
+            if (!val) return '';
+            var c = getSelectedCountryData();
+            var digits = val.replace(/\D/g, '');
+            if (!c.dialCode) {
+                return val.charAt(0) === '+' ? '+' + digits : '+' + digits;
+            }
+            return '+' + c.dialCode + digits;
+        }
+    };
+
     function updateCountryUI() {
-        var countryData = iti.getSelectedCountryData();
-        var iso2 = (countryData.iso2 || '').toLowerCase();
-
+        var iso2 = getSelectedCountryData().iso2;
         if (iso2 === 'in') {
             phoneInput.setAttribute('maxlength', '10');
             phoneInput.setAttribute('placeholder', 'Enter 10-digit number');
+            phoneInput.setAttribute('inputmode', 'numeric');
+        } else if (iso2 === 'other') {
+            phoneInput.setAttribute('maxlength', '16');
+            phoneInput.setAttribute('placeholder', 'e.g. +33612345678');
+            phoneInput.setAttribute('inputmode', 'tel');
         } else {
-            phoneInput.removeAttribute('maxlength');
+            phoneInput.setAttribute('maxlength', '15');
+            phoneInput.setAttribute('placeholder', 'Enter phone number');
+            phoneInput.setAttribute('inputmode', 'numeric');
         }
         if (hintEl) {
             hintEl.textContent = '';
@@ -538,34 +582,24 @@
         }
     }
 
-    // Keypress filter: only allow digits (+ only at start), cap India at 10 digits & 6-9 leading
     phoneInput.addEventListener('keypress', function (e) {
         var key = e.key || String.fromCharCode(e.which);
-        var countryData = iti.getSelectedCountryData();
-        var iso2 = (countryData.iso2 || '').toLowerCase();
-
+        var iso2 = getSelectedCountryData().iso2;
         if (e.ctrlKey || e.altKey || e.metaKey || key.length > 1) return;
 
-        // Allow + as the first character
-        if (key === '+' && this.selectionStart === 0 && this.value.indexOf('+') === -1) {
+        if (iso2 === 'other' && key === '+' && this.selectionStart === 0 && this.value.indexOf('+') === -1) {
             return;
         }
-
-        // Only allow digits
         if (!/[0-9]/.test(key)) {
             e.preventDefault();
             return;
         }
-
-        // India-specific rules:
         if (iso2 === 'in') {
             var currentDigits = this.value.replace(/\D/g, '');
-            // First digit must be 6, 7, 8, or 9
             if (currentDigits.length === 0 && this.selectionStart === 0 && !/[6-9]/.test(key)) {
                 e.preventDefault();
                 return;
             }
-            // Strict 10-digit cap
             if (currentDigits.length >= 10 && this.selectionStart === this.selectionEnd) {
                 e.preventDefault();
                 return;
@@ -573,74 +607,72 @@
         }
     });
 
-    // Paste handler: support pasting full international numbers (+...) and strip India prefixes
     phoneInput.addEventListener('paste', function (e) {
         e.preventDefault();
-        var pasted = (e.clipboardData || window.clipboardData).getData('text') || '';
-        pasted = pasted.trim();
+        var pasted = ((e.clipboardData || window.clipboardData).getData('text') || '').trim();
         if (!pasted) return;
 
-        // If pasted text starts with + (international format)
+        // Auto-select country if user pastes +91, +1, +44, +971, etc.
         if (pasted.charAt(0) === '+') {
-            try {
-                iti.setNumber(pasted);
+            var cleanedFull = pasted.replace(/[\s\-\(\)]/g, '');
+            var matchedOption = null;
+            Array.from(countrySelect.options).forEach(function (opt) {
+                var dial = (opt.value.split('|')[1] || '');
+                if (dial && cleanedFull.startsWith('+' + dial)) {
+                    if (!matchedOption || dial.length > matchedOption.dial.length) {
+                        matchedOption = { value: opt.value, dial: dial };
+                    }
+                }
+            });
+            if (matchedOption) {
+                countrySelect.value = matchedOption.value;
                 updateCountryUI();
+                phoneInput.value = cleanedFull.slice(matchedOption.dial.length + 1).replace(/\D/g, '');
+                phoneInput.dispatchEvent(new Event('input'));
                 return;
-            } catch (err) {}
-        }
-
-        var countryData = iti.getSelectedCountryData();
-        var iso2 = (countryData.iso2 || '').toLowerCase();
-
-        if (iso2 === 'in') {
-            // Strip non-digits and leading +91, 91, or 0
-            var digits = pasted.replace(/\D/g, '');
-            if (digits.startsWith('91') && digits.length > 10) {
-                digits = digits.substring(2);
+            } else {
+                countrySelect.value = 'other|';
+                updateCountryUI();
+                phoneInput.value = '+' + cleanedFull.slice(1).replace(/\D/g, '').slice(0, 15);
+                return;
             }
-            digits = digits.replace(/^0+/, '').slice(0, 10);
-            phoneInput.value = digits;
-        } else {
-            // For other countries: remove spaces, dashes, brackets
-            var cleaned = pasted.replace(/[\s\-\(\)]/g, '');
-            phoneInput.value = cleaned;
         }
+
+        var iso2 = getSelectedCountryData().iso2;
+        var digits = pasted.replace(/\D/g, '');
+        if (iso2 === 'in') {
+            if (digits.startsWith('91') && digits.length > 10) digits = digits.substring(2);
+            digits = digits.replace(/^0+/, '').slice(0, 10);
+        } else {
+            digits = digits.slice(0, 15);
+        }
+        phoneInput.value = digits;
+        phoneInput.dispatchEvent(new Event('input'));
     });
 
-    // Input event: clean spaces/dashes and enforce India 10-digit / 6-9 rule
     phoneInput.addEventListener('input', function () {
-        var countryData = iti.getSelectedCountryData();
-        var iso2 = (countryData.iso2 || '').toLowerCase();
-
+        var iso2 = getSelectedCountryData().iso2;
         if (iso2 === 'in') {
             var raw = phoneInput.value.replace(/\D/g, '');
-            if (raw.length > 0 && !/[6-9]/.test(raw.charAt(0))) {
-                raw = '';
-            }
-            if (raw.length > 10) {
-                raw = raw.slice(0, 10);
-            }
-            phoneInput.value = raw;
-        } else {
+            if (raw.length > 0 && !/[6-9]/.test(raw.charAt(0))) raw = '';
+            phoneInput.value = raw.slice(0, 10);
+        } else if (iso2 === 'other') {
             var val = phoneInput.value;
-            if (val.charAt(0) === '+') {
-                phoneInput.value = '+' + val.slice(1).replace(/[^\d]/g, '');
-            } else {
-                phoneInput.value = val.replace(/[^\d]/g, '');
-            }
+            phoneInput.value = val.charAt(0) === '+'
+                ? '+' + val.slice(1).replace(/\D/g, '').slice(0, 15)
+                : val.replace(/\D/g, '').slice(0, 15);
+        } else {
+            phoneInput.value = phoneInput.value.replace(/\D/g, '').slice(0, 15);
         }
     });
 
-    // Country flag change: update UI hint and re-apply rules
-    phoneInput.addEventListener('countrychange', function () {
+    countrySelect.addEventListener('change', function () {
         updateCountryUI();
-        var val = phoneInput.value.trim();
-        if (val) {
+        if (phoneInput.value.trim()) {
             phoneInput.dispatchEvent(new Event('input'));
         }
     });
 
-    // Initial setup on load
     updateCountryUI();
 })();
 </script>

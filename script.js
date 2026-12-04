@@ -563,34 +563,15 @@ document.addEventListener('DOMContentLoaded', function () {
                         clearError(phone);
                     }
                 } else {
-                    // Other countries: check with intl-tel-input utils if loaded
-                    const hasUtils = typeof window.intlTelInputUtils !== 'undefined' && window.intlTelInputUtils;
-                    if (hasUtils && itiInstance && typeof itiInstance.isValidNumber === 'function') {
-                        if (itiInstance.isValidNumber()) {
-                            clearError(phone);
-                        } else {
-                            const errCode = itiInstance.getValidationError();
-                            let msg = 'Enter a valid phone number for the selected country';
-                            if (errCode === 2) {
-                                msg = 'Phone number is too short for the selected country';
-                            } else if (errCode === 3) {
-                                msg = 'Phone number is too long for the selected country';
-                            }
-                            showError(phone, msg);
-                            valid = false;
-                        }
+                    // Other countries: standard international phone length (7 to 15 digits)
+                    if (digits.length < 7) {
+                        showError(phone, 'Phone number is too short for the selected country');
+                        valid = false;
+                    } else if (digits.length > 15) {
+                        showError(phone, 'Phone number is too long for the selected country');
+                        valid = false;
                     } else {
-                        // Fallback when utils is not available (CDN offline / slow network):
-                        // lenient check (7 to 15 digits) so user is never blocked
-                        if (digits.length < 7) {
-                            showError(phone, 'Phone number is too short for the selected country');
-                            valid = false;
-                        } else if (digits.length > 15) {
-                            showError(phone, 'Phone number is too long for the selected country');
-                            valid = false;
-                        } else {
-                            clearError(phone);
-                        }
+                        clearError(phone);
                     }
                 }
             } else {
@@ -689,25 +670,12 @@ document.addEventListener('DOMContentLoaded', function () {
                         clearError(phoneEl);
                     }
                 } else {
-                    const hasUtils = typeof window.intlTelInputUtils !== 'undefined' && window.intlTelInputUtils;
-                    if (hasUtils && itiInstance && typeof itiInstance.isValidNumber === 'function') {
-                        if (itiInstance.isValidNumber()) {
-                            clearError(phoneEl);
-                        } else {
-                            const errCode = itiInstance.getValidationError();
-                            let msg = 'Enter a valid phone number for the selected country';
-                            if (errCode === 2) msg = 'Phone number is too short for the selected country';
-                            else if (errCode === 3) msg = 'Phone number is too long for the selected country';
-                            showError(phoneEl, msg);
-                        }
+                    if (digits.length < 7) {
+                        showError(phoneEl, 'Phone number is too short for the selected country');
+                    } else if (digits.length > 15) {
+                        showError(phoneEl, 'Phone number is too long for the selected country');
                     } else {
-                        if (digits.length < 7) {
-                            showError(phoneEl, 'Phone number is too short for the selected country');
-                        } else if (digits.length > 15) {
-                            showError(phoneEl, 'Phone number is too long for the selected country');
-                        } else {
-                            clearError(phoneEl);
-                        }
+                        clearError(phoneEl);
                     }
                 }
             });
@@ -736,8 +704,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 } else {
                     const itiInstance = window.iti || (window.intlTelInputGlobals ? window.intlTelInputGlobals.getInstance(phoneInput) : null);
                     let synced = false;
-                    const hasUtils = typeof window.intlTelInputUtils !== 'undefined' && window.intlTelInputUtils;
-                    if (itiInstance && hasUtils) {
+                    if (itiInstance && typeof itiInstance.getNumber === 'function') {
                         try {
                             hiddenPhone.value = itiInstance.getNumber();
                             synced = true;
@@ -745,7 +712,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     }
                     if (!synced && itiInstance) {
                         const dial = itiInstance.getSelectedCountryData().dialCode || '';
-                        hiddenPhone.value = '+' + dial + pVal.replace(/\D/g, '');
+                        hiddenPhone.value = dial ? '+' + dial + pVal.replace(/\D/g, '') : '+' + pVal.replace(/\D/g, '');
                     }
                 }
             }
@@ -1143,7 +1110,7 @@ function throttle(func, limit) {
             offlineBanner.innerHTML = `
                 <span class="banner-pulse"></span>
                 <span class="banner-icon">📡</span>
-                <span class="banner-text">You are offline. Showing saved page</span>
+                <span class="banner-text">You are offline. Reconnect to load new updates.</span>
             `;
             document.body.appendChild(offlineBanner);
         } else {
@@ -1185,7 +1152,7 @@ function throttle(func, limit) {
                 offlineBanner.innerHTML = `
                     <span class="banner-pulse"></span>
                     <span class="banner-icon">📡</span>
-                    <span class="banner-text">You are offline. Showing saved page</span>
+                    <span class="banner-text">You are offline. Reconnect to load new updates.</span>
                 `;
             }
         } else {

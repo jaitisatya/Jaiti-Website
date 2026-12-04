@@ -21,6 +21,7 @@ export default defineConfig(() => {
           youtube: path.resolve(__dirname, 'youtube.html'),
           sadakKinareWalaSchool: path.resolve(__dirname, 'sadak-kinare-wala-school.html'),
           sadakKinareWalaSchoolHindi: path.resolve(__dirname, 'sadak-kinare-wala-school-hindi.html'),
+          notFound: path.resolve(__dirname, '404.html'),
         },
       },
     },
