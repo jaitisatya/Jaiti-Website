@@ -26,23 +26,33 @@ document.addEventListener('DOMContentLoaded', function () {
     const navLinks = document.querySelector('.nav-links');
     
     if (mobileMenuBtn && navLinks) {
+        const setMobileMenuOpen = function (isOpen) {
+            navLinks.classList.toggle('active', isOpen);
+            mobileMenuBtn.classList.toggle('active', isOpen);
+            mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        };
+
         mobileMenuBtn.addEventListener('click', function () {
-            navLinks.classList.toggle('active');
-            mobileMenuBtn.classList.toggle('active');
+            setMobileMenuOpen(!navLinks.classList.contains('active'));
         });
         
         document.addEventListener('click', function (e) {
             if (!mobileMenuBtn.contains(e.target) && !navLinks.contains(e.target)) {
-                navLinks.classList.remove('active');
-                mobileMenuBtn.classList.remove('active');
+                setMobileMenuOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                setMobileMenuOpen(false);
+                mobileMenuBtn.focus();
             }
         });
         
         const navLinksItems = navLinks.querySelectorAll('a');
         navLinksItems.forEach(link => {
             link.addEventListener('click', function () {
-                navLinks.classList.remove('active');
-                mobileMenuBtn.classList.remove('active');
+                setMobileMenuOpen(false);
             });
         });
     }
@@ -1222,14 +1232,38 @@ function throttle(func, limit) {
 // ==========================================================
 (function initPrivacyFriendlyVisitorCounter() {
     const rawPath = (window.location.pathname || '/').toLowerCase();
+    const host = (window.location.hostname || '').toLowerCase();
+    const ADMIN_EXCLUDE_KEY = 'jaiti_exclude_admin_device';
 
-    // Never track admin pages
-    if (/admin-dashboard|admin-login/.test(rawPath)) return;
+    // Never track admin pages; auto-mark admin dashboard browsers as excluded by default
+    if (/admin-dashboard|admin-login/.test(rawPath)) {
+        if (/admin-dashboard/.test(rawPath)) {
+            try {
+                if (localStorage.getItem(ADMIN_EXCLUDE_KEY) === null) {
+                    localStorage.setItem(ADMIN_EXCLUDE_KEY, '1');
+                }
+            } catch (e) {}
+        }
+        return;
+    }
 
-    // Skip offline browsers and known automated crawlers/bots
+    // Track ONLY live production domain (ignore localhost, preview URLs, staging)
+    if (host !== 'jaiti.in' && host !== 'www.jaiti.in') return;
+
+    // Never track browsers marked as Admin Device
+    try {
+        if (localStorage.getItem(ADMIN_EXCLUDE_KEY) === '1') return;
+    } catch (e) {}
+
+    // Skip offline browsers and automated crawlers, social previewers, and headless browsers
     if (navigator.onLine === false) return;
     const ua = navigator.userAgent || '';
-    if (/bot|crawl|spider|slurp|mediapartners|headless|lighthouse|pagespeed|preview/i.test(ua)) return;
+    if (
+        navigator.webdriver ||
+        /bot|crawl|spider|slurp|mediapartners|headless|lighthouse|pagespeed|preview|facebookexternalhit|whatsapp|telegrambot|twitterbot|linkedinbot|semrush|ahrefs|mj12bot|dotbot|petalbot|bytespider|gptbot|claudebot|applebot|yandex|baiduspider|duckduckbot|puppeteer|playwright/i.test(ua)
+    ) {
+        return;
+    }
 
     function getIstDayKey() {
         try {
@@ -1283,14 +1317,14 @@ function throttle(func, limit) {
         const ref = document.referrer || '';
         if (!ref) return 'refDirect';
         try {
-            const host = new URL(ref).hostname.toLowerCase();
-            if (!host || host === window.location.hostname.toLowerCase() || host.endsWith('jaiti.in')) {
+            const refHost = new URL(ref).hostname.toLowerCase();
+            if (!refHost || refHost === host || refHost.endsWith('jaiti.in')) {
                 return 'refDirect';
             }
-            if (/google\.|bing\.|duckduckgo\.|yahoo\.|search\./.test(host)) {
+            if (/google\.|bing\.|duckduckgo\.|yahoo\.|search\./.test(refHost)) {
                 return 'refGoogle';
             }
-            if (/instagram\.|facebook\.|fb\.|youtube\.|youtu\.be|whatsapp\.|wa\.me|linkedin\.|twitter\.|x\.com|t\.co/.test(host)) {
+            if (/instagram\.|facebook\.|fb\.|youtube\.|youtu\.be|whatsapp\.|wa\.me|linkedin\.|twitter\.|x\.com|t\.co/.test(refHost)) {
                 return 'refSocial';
             }
             return 'refOther';
@@ -1304,19 +1338,39 @@ function throttle(func, limit) {
 
         const dayKey = getIstDayKey();
         const pageSlug = getPageSlug(rawPath);
+        const now = Date.now();
         const docPath = `projects/jaiti-foundation-3b174/databases/(default)/documents/daily-updates/visitor_day_${dayKey}`;
 
-        // Session-scoped unique visit flag (clears automatically when tab closes; zero cookies)
-        let isNewSessionToday = true;
+        // 60-second rapid-refresh debounce per page (prevents accidental F5/reload spikes)
         try {
-            const sessionFlagKey = `jaiti_visit_session_${dayKey}`;
-            if (sessionStorage.getItem(sessionFlagKey)) {
-                isNewSessionToday = false;
+            const cooldownKey = `jaiti_pv_ts_${pageSlug}`;
+            const lastTs = Number(localStorage.getItem(cooldownKey) || 0);
+            if (lastTs && now - lastTs < 60 * 1000) {
+                return;
+            }
+            localStorage.setItem(cooldownKey, String(now));
+        } catch (e) {}
+
+        // Persistent cross-tab daily unique flag (counts max 1 unique visit per browser per IST day)
+        let isNewDailyVisitor = true;
+        try {
+            const lastDayKey = 'jaiti_visitor_last_day';
+            if (localStorage.getItem(lastDayKey) === dayKey) {
+                isNewDailyVisitor = false;
             } else {
-                sessionStorage.setItem(sessionFlagKey, '1');
+                localStorage.setItem(lastDayKey, dayKey);
             }
         } catch (e) {
-            isNewSessionToday = true;
+            try {
+                const sessionFlagKey = `jaiti_visit_session_${dayKey}`;
+                if (sessionStorage.getItem(sessionFlagKey)) {
+                    isNewDailyVisitor = false;
+                } else {
+                    sessionStorage.setItem(sessionFlagKey, '1');
+                }
+            } catch (err) {
+                isNewDailyVisitor = false;
+            }
         }
 
         const fieldTransforms = [
@@ -1324,7 +1378,7 @@ function throttle(func, limit) {
             { fieldPath: `page_${pageSlug}`, increment: { integerValue: '1' } }
         ];
 
-        if (isNewSessionToday) {
+        if (isNewDailyVisitor) {
             fieldTransforms.push(
                 { fieldPath: 'uniqueSessions', increment: { integerValue: '1' } },
                 { fieldPath: getDeviceField(), increment: { integerValue: '1' } },
@@ -1340,7 +1394,7 @@ function throttle(func, limit) {
                         fields: {
                             recordType: { stringValue: 'site_visitor_daily' },
                             dayKey: { stringValue: dayKey },
-                            updatedAtMs: { integerValue: String(Date.now()) }
+                            updatedAtMs: { integerValue: String(now) }
                         }
                     },
                     updateMask: {
@@ -1373,5 +1427,6 @@ function throttle(func, limit) {
         scheduleVisitRecord();
     }
 })();
+
 
 

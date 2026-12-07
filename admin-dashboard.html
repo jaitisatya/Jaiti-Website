@@ -1711,14 +1711,14 @@
     <!-- ── TAB 9: WEBSITE VISITORS ANALYTICS ── -->
     <div class="panel" id="panel-visitors">
         <div class="card" style="max-width:1200px;margin:0 auto">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem">
                 <div>
                     <h2 style="color:#2f5f4f;margin:0">👁️ Website Visitors Analytics</h2>
                     <p style="color:#7a6b5d;font-size:0.9rem;margin:0.35rem 0 0 0">
-                        🔒 100% Cookie-Free &amp; DPDP-Compliant — tracks only anonymous aggregated daily counts (no IP addresses, cookies, or personal data).
+                        🔒 100% Cookie-Free &amp; DPDP-Compliant — tracks anonymous aggregated daily counts on live <strong>jaiti.in</strong> only (no IPs, cookies, or personal data).
                     </p>
                 </div>
-                <div style="display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center">
+                <div style="display:flex;gap:0.65rem;flex-wrap:wrap;align-items:center">
                     <select id="visitorsRangeFilter" onchange="window.renderVisitorsDashboard()" style="padding:0.55rem 0.9rem;border:1px solid #d5c7b7;border-radius:8px;font-family:Inter,sans-serif;font-size:0.875rem;background:white;color:#2f5f4f;font-weight:600;cursor:pointer">
                         <option value="7">Last 7 Days</option>
                         <option value="30" selected>Last 30 Days</option>
@@ -1726,6 +1726,33 @@
                     </select>
                     <button type="button" onclick="window.loadVisitorsStats(true)" style="padding:0.55rem 1rem;background:#3a7260;color:white;border:none;border-radius:8px;font-family:Inter,sans-serif;font-size:0.875rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:6px">
                         🔄 Refresh
+                    </button>
+                    <button type="button" onclick="window.showResetVisitorsConfirm()" style="padding:0.55rem 0.9rem;background:#fff5f5;color:#b91c1c;border:1px solid #f5c2c7;border-radius:8px;font-family:Inter,sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px">
+                        🗑️ Reset Stats
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Browser Exclusion Control -->
+            <div id="visAdminExcludeBar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;padding:0.75rem 1rem;background:#eef6f3;border:1px solid #c2ded3;border-radius:10px;margin-bottom:1.25rem;font-size:0.85rem">
+                <span id="visAdminExcludeText" style="color:#2f5f4f;font-weight:600">🛡️ This browser is excluded from visitor counts (Admin Device)</span>
+                <button type="button" id="visAdminExcludeBtn" onclick="window.toggleAdminExclude()" style="padding:0.4rem 0.85rem;background:white;color:#2f5f4f;border:1px solid #9dc6b7;border-radius:7px;font-family:Inter,sans-serif;font-size:0.8rem;font-weight:600;cursor:pointer">
+                    Allow Counting This Browser
+                </button>
+            </div>
+
+            <!-- Inline Two-Step Reset Confirmation (No browser popups) -->
+            <div id="visResetConfirmBox" style="display:none;padding:1rem 1.15rem;background:#fef2f2;border:1px solid #fca5a5;border-radius:10px;margin-bottom:1.25rem">
+                <div style="font-weight:700;color:#991b1b;margin-bottom:0.35rem">⚠️ Reset all website visitor analytics to 0?</div>
+                <p style="margin:0 0 0.85rem 0;font-size:0.85rem;color:#7f1d1d">
+                    This permanently deletes only stored daily visitor counter documents so you can start fresh. Daily Drive Entries, Educators, Children, Supporters, and Gallery photos are <strong>not</strong> affected.
+                </p>
+                <div style="display:flex;gap:0.65rem;flex-wrap:wrap">
+                    <button type="button" id="visConfirmResetBtn" onclick="window.confirmResetVisitorsStats()" style="padding:0.5rem 1rem;background:#dc2626;color:white;border:none;border-radius:8px;font-family:Inter,sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer">
+                        Yes, Reset to 0
+                    </button>
+                    <button type="button" onclick="window.hideResetVisitorsConfirm()" style="padding:0.5rem 1rem;background:white;color:#374151;border:1px solid #d1d5db;border-radius:8px;font-family:Inter,sans-serif;font-size:0.85rem;font-weight:600;cursor:pointer">
+                        Cancel
                     </button>
                 </div>
             </div>
@@ -1737,22 +1764,22 @@
                 <div style="background:#eef6f3;border:1px solid #c2ded3;border-radius:12px;padding:1.25rem">
                     <div style="font-size:0.8rem;font-weight:600;color:#3a7260;text-transform:uppercase;letter-spacing:0.04em">Today (IST)</div>
                     <div id="visTodayViews" style="font-size:2rem;font-weight:800;color:#2f5f4f;margin:0.25rem 0">0</div>
-                    <div id="visTodaySessions" style="font-size:0.82rem;color:#5c6f68">0 unique visits</div>
+                    <div id="visTodaySessions" style="font-size:0.82rem;color:#5c6f68">0 unique daily visitors</div>
                 </div>
                 <div style="background:#fcfaf7;border:1px solid #e4dbce;border-radius:12px;padding:1.25rem">
                     <div style="font-size:0.8rem;font-weight:600;color:#7a6b5d;text-transform:uppercase;letter-spacing:0.04em">Last 7 Days</div>
                     <div id="vis7dViews" style="font-size:2rem;font-weight:800;color:#2f5f4f;margin:0.25rem 0">0</div>
-                    <div id="vis7dSessions" style="font-size:0.82rem;color:#7a6b5d">0 unique visits</div>
+                    <div id="vis7dSessions" style="font-size:0.82rem;color:#7a6b5d">0 daily unique visits</div>
                 </div>
                 <div style="background:#fcfaf7;border:1px solid #e4dbce;border-radius:12px;padding:1.25rem">
                     <div id="visPeriodLabel" style="font-size:0.8rem;font-weight:600;color:#7a6b5d;text-transform:uppercase;letter-spacing:0.04em">Selected Period</div>
                     <div id="visPeriodViews" style="font-size:2rem;font-weight:800;color:#2f5f4f;margin:0.25rem 0">0</div>
-                    <div id="visPeriodSessions" style="font-size:0.82rem;color:#7a6b5d">0 unique visits</div>
+                    <div id="visPeriodSessions" style="font-size:0.82rem;color:#7a6b5d">0 daily unique visits</div>
                 </div>
                 <div style="background:#fcfaf7;border:1px solid #e4dbce;border-radius:12px;padding:1.25rem">
                     <div style="font-size:0.8rem;font-weight:600;color:#7a6b5d;text-transform:uppercase;letter-spacing:0.04em">Mobile vs Desktop</div>
                     <div id="visDeviceSplit" style="font-size:1.55rem;font-weight:800;color:#2f5f4f;margin:0.4rem 0">—</div>
-                    <div id="visDeviceSub" style="font-size:0.82rem;color:#7a6b5d">Based on unique visits</div>
+                    <div id="visDeviceSub" style="font-size:0.82rem;color:#7a6b5d">Based on unique daily visitors</div>
                 </div>
             </div>
 
@@ -1760,7 +1787,7 @@
             <div style="background:#ffffff;border:1px solid #e4dbce;border-radius:12px;padding:1.25rem;margin-bottom:1.75rem">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem">
                     <h3 style="margin:0;color:#2f5f4f;font-size:1.05rem">📈 Daily Page Views (Last 14 Days)</h3>
-                    <span style="font-size:0.78rem;color:#7a6b5d">IST calendar dates • Admin visits excluded</span>
+                    <span style="font-size:0.78rem;color:#7a6b5d">IST calendar dates • Cross-tab daily deduplication • Admin browsers excluded</span>
                 </div>
                 <div id="visDailyChart" style="display:flex;align-items:flex-end;gap:8px;height:175px;padding-top:1.25rem;overflow-x:auto">
                     <div class="empty-state" style="width:100%"><div class="icon">⏳</div><p>Loading visitor stats...</p></div>
@@ -1791,7 +1818,7 @@
                         <thead>
                             <tr style="background:#f2ede4;color:#2f5f4f;text-align:left">
                                 <th style="padding:0.65rem 0.85rem;border-bottom:1px solid #dcd3c4">Date (IST)</th>
-                                <th style="padding:0.65rem 0.85rem;border-bottom:1px solid #dcd3c4">Unique Visits</th>
+                                <th style="padding:0.65rem 0.85rem;border-bottom:1px solid #dcd3c4">Unique Visitors</th>
                                 <th style="padding:0.65rem 0.85rem;border-bottom:1px solid #dcd3c4">Page Views</th>
                                 <th style="padding:0.65rem 0.85rem;border-bottom:1px solid #dcd3c4">Mobile</th>
                                 <th style="padding:0.65rem 0.85rem;border-bottom:1px solid #dcd3c4">Desktop</th>
@@ -6286,7 +6313,95 @@ function renderProgressRows(rows, total, accentColor) {
     }).join('');
 }
 
+const ADMIN_EXCLUDE_STORAGE_KEY = 'jaiti_exclude_admin_device';
+
+window.updateAdminExcludeUI = () => {
+    const bar = document.getElementById('visAdminExcludeBar');
+    const txt = document.getElementById('visAdminExcludeText');
+    const btn = document.getElementById('visAdminExcludeBtn');
+    if (!bar || !txt || !btn) return;
+    let excluded = true;
+    try {
+        if (localStorage.getItem(ADMIN_EXCLUDE_STORAGE_KEY) === null) {
+            localStorage.setItem(ADMIN_EXCLUDE_STORAGE_KEY, '1');
+        }
+        excluded = localStorage.getItem(ADMIN_EXCLUDE_STORAGE_KEY) === '1';
+    } catch (e) {}
+
+    if (excluded) {
+        bar.style.background = '#eef6f3';
+        bar.style.borderColor = '#c2ded3';
+        txt.style.color = '#2f5f4f';
+        txt.textContent = '🛡️ This browser is excluded from visitor counts (Admin Device)';
+        btn.textContent = 'Allow Counting This Browser';
+    } else {
+        bar.style.background = '#fffbeb';
+        bar.style.borderColor = '#fcd34d';
+        txt.style.color = '#92400e';
+        txt.textContent = '⚠️ Visits from this browser ARE currently counted on live jaiti.in';
+        btn.textContent = 'Ignore This Browser';
+    }
+};
+
+window.toggleAdminExclude = () => {
+    try {
+        const current = localStorage.getItem(ADMIN_EXCLUDE_STORAGE_KEY) === '1';
+        localStorage.setItem(ADMIN_EXCLUDE_STORAGE_KEY, current ? '0' : '1');
+    } catch (e) {}
+    window.updateAdminExcludeUI();
+};
+
+window.showResetVisitorsConfirm = () => {
+    const box = document.getElementById('visResetConfirmBox');
+    if (box) box.style.display = 'block';
+};
+
+window.hideResetVisitorsConfirm = () => {
+    const box = document.getElementById('visResetConfirmBox');
+    if (box) box.style.display = 'none';
+};
+
+window.confirmResetVisitorsStats = async () => {
+    const btn = document.getElementById('visConfirmResetBtn');
+    const origText = btn ? btn.textContent : 'Yes, Reset to 0';
+    if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Resetting...';
+    }
+    try {
+        const qVisitors = query(collection(db, 'daily-updates'), where('recordType', '==', 'site_visitor_daily'));
+        const snap = await getDocs(qVisitors);
+        let deletedCount = 0;
+        const deletions = [];
+        snap.forEach(d => {
+            const data = d.data();
+            if (data && data.recordType === 'site_visitor_daily' && d.id.startsWith('visitor_day_')) {
+                deletions.push(deleteDoc(doc(db, 'daily-updates', d.id)));
+                deletedCount++;
+            }
+        });
+        await Promise.all(deletions);
+        allVisitorDaysData = [];
+        visitorsLoaded = true;
+        window.hideResetVisitorsConfirm();
+        window.renderVisitorsDashboard();
+        showAlert(`✅ Cleared ${deletedCount} visitor analytics record${deletedCount === 1 ? '' : 's'}. Fresh tracking starts from 0.`, 'success', 'visitorsAlert', true);
+    } catch (err) {
+        console.error('Reset visitors stats error:', err);
+        showAlert('⚠️ Could not reset visitor analytics: ' + err.message, 'error', 'visitorsAlert', false);
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.textContent = origText;
+        }
+    }
+};
+
+// Auto-mark this admin browser as excluded immediately on dashboard load
+window.updateAdminExcludeUI();
+
 window.loadVisitorsStats = async (force = false) => {
+    window.updateAdminExcludeUI();
     if (visitorsLoaded && !force) {
         window.renderVisitorsDashboard();
         return;
@@ -6377,12 +6492,12 @@ window.renderVisitorsDashboard = () => {
     };
 
     setEl('visTodayViews', todayViews.toLocaleString('en-IN'));
-    setEl('visTodaySessions', `${todaySessions.toLocaleString('en-IN')} unique visit${todaySessions === 1 ? '' : 's'}`);
+    setEl('visTodaySessions', `${todaySessions.toLocaleString('en-IN')} unique daily visitor${todaySessions === 1 ? '' : 's'}`);
     setEl('vis7dViews', views7d.toLocaleString('en-IN'));
-    setEl('vis7dSessions', `${sessions7d.toLocaleString('en-IN')} unique visit${sessions7d === 1 ? '' : 's'}`);
+    setEl('vis7dSessions', `${sessions7d.toLocaleString('en-IN')} daily unique visit${sessions7d === 1 ? '' : 's'}`);
     setEl('visPeriodLabel', rangeVal === 'all' ? 'All Time' : `Last ${rangeVal} Days`);
     setEl('visPeriodViews', periodViews.toLocaleString('en-IN'));
-    setEl('visPeriodSessions', `${periodSessions.toLocaleString('en-IN')} unique visit${periodSessions === 1 ? '' : 's'}`);
+    setEl('visPeriodSessions', `${periodSessions.toLocaleString('en-IN')} daily unique visit${periodSessions === 1 ? '' : 's'}`);
 
     const totalDevices = mobile + desktop + tablet;
     if (totalDevices > 0) {

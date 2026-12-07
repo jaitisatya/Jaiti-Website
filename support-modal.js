@@ -129,7 +129,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
                             </button>
                             <div id="staticQrCollapse" class="static-qr-collapse" style="display:none;" aria-hidden="true">
                                 <div class="static-qr-frame">
-                                    <img id="staticBankQrImg" src="images/donation/jaiti-upi-qr.png" alt="Official Jaiti Foundation UPI QR Code" width="190" height="190">
+                                    <img id="staticBankQrImg" src="images/donation/jaiti-upi-qr.webp" alt="Official Jaiti Foundation UPI QR Code" width="190" height="190" loading="lazy" decoding="async">
                                     <p id="staticQrLoadError" class="static-qr-error-msg" style="display:none;">QR image could not load. Please copy our UPI ID above.</p>
                                 </div>
                                 <p class="static-qr-caption" id="staticQrCaption">Official Jaiti Foundation QR. Enter <span id="staticQrAmountVal">₹0</span> in your app</p>
@@ -345,7 +345,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
                     dynamicQrImg.src = dataUrl;
                 } catch (qrErr) {
                     console.warn("Local QR generation error, using fallback standee:", qrErr);
-                    dynamicQrImg.src = "images/donation/jaiti-upi-qr.png";
+                    dynamicQrImg.src = "images/donation/jaiti-upi-qr.webp";
                 }
             }
         }
@@ -690,7 +690,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
 
         // Clean up any stale inline onerror fallback referencing external QR APIs on static images
         try {
-            document.querySelectorAll("img[src*=\"jaiti-upi-qr.png\"]").forEach(function(img) {
+            document.querySelectorAll("img[src*=\"jaiti-upi-qr.\"]").forEach(function(img) {
                 if (img.getAttribute("onerror") && img.getAttribute("onerror").indexOf("qrserver") !== -1) {
                     img.removeAttribute("onerror");
                     img.onerror = null;
