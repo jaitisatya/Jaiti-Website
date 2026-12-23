@@ -92,7 +92,7 @@ var qrcode=(function(){var P=function(x,w){var g=236,l=17,n=x,s=O[w],t=null,r=0,
                             </svg>
                         </button>
                         <p class="support-privacy-notice">
-                            By continuing, you agree that Jaiti Foundation may store your name, phone and email to acknowledge your contribution. See our <a href="privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.
+                            By continuing, you agree that Jaiti Foundation may store your name, phone and email to acknowledge your contribution. See our <a href="privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.
                         </p>
                     </form>
                 </div>
