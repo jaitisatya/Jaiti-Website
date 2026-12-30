@@ -772,10 +772,6 @@ document.addEventListener('DOMContentLoaded', function () {
             item.classList.toggle('active');
         });
     });
-
-    // ========== CONSOLE MESSAGE ==========
-    console.log('%c🌟 Jaiti Foundation 🌟', 'font-size: 20px; font-weight: bold; color: #1e40af;');
-    console.log('%cEmpowering underprivileged children through free education.', 'font-size: 14px; color: #475569;');
 });
 
 // ========== PAGE LOAD ANIMATION ==========
