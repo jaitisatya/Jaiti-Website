@@ -1424,5 +1424,116 @@ function throttle(func, limit) {
     }
 })();
 
+// ==========================================================
+// MOBILE RIGHT-EDGE SOCIAL DOCK (Pratham-style, <=960px only)
+// ==========================================================
+(function () {
+    function mountMobileSocialDock() {
+        if (document.querySelector('.mobile-social-dock')) return;
 
+        const dock = document.createElement('aside');
+        dock.className = 'mobile-social-dock';
+        dock.setAttribute('aria-label', 'Social media links');
 
+        const links = [
+            {
+                href: 'https://www.facebook.com/profile.php?id=61584517470665',
+                label: 'Facebook',
+                path: 'M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73z'
+            },
+            {
+                href: 'https://www.linkedin.com/company/jaiti-foundation/',
+                label: 'LinkedIn',
+                path: 'M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.08 8.22C14.37 8.22 13.36 9.16 12.88 9.93V8.5H9.5C9.54 9.45 9.5 19.5 9.5 19.5H12.88V13.36C12.88 13.02 12.91 12.69 13.01 12.45C13.28 11.78 13.9 11.09 14.93 11.09C16.29 11.09 17.06 12.13 17.06 13.65V19.5H20.44V13.02Z'
+            },
+            {
+                href: 'https://www.youtube.com/@foundationjaiti',
+                label: 'YouTube',
+                path: 'M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z'
+            },
+            {
+                href: 'https://www.instagram.com/jaitifoundation/',
+                label: 'Instagram',
+                path: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z'
+            }
+        ];
+
+        dock.innerHTML = links.map(item =>
+            `<a href="${item.href}" target="_blank" rel="noopener noreferrer" aria-label="${item.label}">` +
+            `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${item.path}"/></svg>` +
+            `</a>`
+        ).join('');
+
+        document.body.appendChild(dock);
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', mountMobileSocialDock, { once: true });
+    } else {
+        mountMobileSocialDock();
+    }
+})();
+
+// ==========================================================
+// COOKIE / BROWSER STORAGE NOTICE BANNER (Desktop + Mobile)
+// ==========================================================
+(function () {
+    const STORAGE_KEY = 'jaiti_storage_notice_accepted';
+
+    function isAccepted() {
+        try {
+            return localStorage.getItem(STORAGE_KEY) === '1';
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function updateBannerOffset(banner) {
+        if (!banner || !document.body.classList.contains('cookie-banner-open')) return;
+        const height = Math.ceil(banner.getBoundingClientRect().height);
+        if (height > 0) {
+            document.documentElement.style.setProperty('--cookie-banner-height', height + 'px');
+        }
+    }
+
+    function mountCookieBanner() {
+        if (isAccepted() || document.querySelector('.cookie-notice-banner')) return;
+
+        const banner = document.createElement('div');
+        banner.className = 'cookie-notice-banner';
+        banner.setAttribute('role', 'region');
+        banner.setAttribute('aria-label', 'Cookie and browser storage notice');
+        banner.innerHTML =
+            '<p class="cookie-notice-text">' +
+            'We use essential browser storage (no tracking or ad cookies). See our Cookie Guidelines.' +
+            '</p>' +
+            '<div class="cookie-notice-actions">' +
+            '<button type="button" class="cookie-btn-accept">Accept</button>' +
+            '<a href="cookie-guidelines.html" class="cookie-btn-learn">Learn more</a>' +
+            '</div>';
+
+        const acceptBtn = banner.querySelector('.cookie-btn-accept');
+        const onResize = () => updateBannerOffset(banner);
+
+        acceptBtn.addEventListener('click', function () {
+            try {
+                localStorage.setItem(STORAGE_KEY, '1');
+            } catch (e) {}
+            window.removeEventListener('resize', onResize);
+            document.body.classList.remove('cookie-banner-open');
+            document.documentElement.style.removeProperty('--cookie-banner-height');
+            banner.remove();
+        });
+
+        document.body.appendChild(banner);
+        document.body.classList.add('cookie-banner-open');
+        updateBannerOffset(banner);
+        window.addEventListener('resize', onResize, { passive: true });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', mountCookieBanner, { once: true });
+    } else {
+        mountCookieBanner();
+    }
+})();

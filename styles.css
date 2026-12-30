@@ -2529,3 +2529,228 @@ body.app-offline-active [role="button"] {
     }
 }
 
+/* ==========================================================
+   MOBILE HEADER ALIGNMENT (Logo Left | Support Center | Menu Right)
+   ========================================================== */
+@media (max-width: 768px) {
+    .navbar .nav-container {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        gap: 0.5rem;
+    }
+
+    .navbar .mobile-menu-btn {
+        margin-left: 0;
+        flex-shrink: 0;
+        padding: 0.25rem;
+    }
+}
+
+@media (max-width: 390px) {
+    .navbar .nav-container {
+        padding-left: 0.6rem;
+        padding-right: 0.6rem;
+        gap: 0.35rem;
+    }
+
+    .navbar .logo {
+        gap: 6px;
+    }
+
+    .navbar .logo img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .navbar .logo-en {
+        font-size: 0.96rem;
+    }
+
+    .navbar .logo-hi {
+        font-size: 0.67rem;
+    }
+}
+
+/* ==========================================================
+   MOBILE / TABLET RIGHT-EDGE FLOATING SOCIAL DOCK (Pratham-style)
+   Hidden on desktop where header already shows the 4 social icons
+   ========================================================== */
+.mobile-social-dock {
+    display: none;
+}
+
+@media (max-width: 960px) {
+    .mobile-social-dock {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.55rem;
+        position: fixed;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        padding: 0.65rem 0.42rem;
+        border-radius: 14px 0 0 14px;
+        border: 1px solid rgba(15, 23, 42, 0.08);
+        border-right: none;
+        box-shadow: -3px 6px 20px rgba(15, 23, 42, 0.14);
+        z-index: 950;
+    }
+
+    .mobile-social-dock a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        color: #1e293b;
+        border-radius: 50%;
+        text-decoration: none;
+        transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    }
+
+    .mobile-social-dock a:hover,
+    .mobile-social-dock a:active {
+        color: var(--primary);
+        background: rgba(11, 80, 141, 0.08);
+        transform: scale(1.06);
+    }
+
+    .mobile-social-dock svg {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+        display: block;
+    }
+}
+
+/* ==========================================================
+   COOKIE / BROWSER STORAGE NOTICE BANNER (Desktop + Mobile)
+   Desktop: compact bottom-left card | Mobile: bottom full-width bar
+   ========================================================== */
+.cookie-notice-banner {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    width: calc(100% - 36px);
+    max-width: 340px;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: #f8fafc;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    z-index: 1250;
+    animation: cookieSlideUp 0.25s ease-out;
+}
+
+@keyframes cookieSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cookie-notice-text {
+    font-size: 0.81rem;
+    line-height: 1.45;
+    font-weight: 500;
+    color: #f8fafc;
+    margin: 0 0 0.65rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.cookie-notice-actions {
+    display: flex;
+    gap: 0.55rem;
+    align-items: center;
+}
+
+.cookie-btn-accept,
+.cookie-btn-learn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.42rem 0.9rem;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.cookie-btn-accept {
+    background: #F0B70C;
+    color: #07223b;
+    border: 1.5px solid #F0B70C;
+}
+
+.cookie-btn-accept:hover {
+    background: #e0a800;
+    border-color: #e0a800;
+}
+
+.cookie-btn-learn {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
+}
+
+.cookie-btn-learn:hover {
+    background: rgba(255, 255, 255, 0.24);
+    color: #ffffff;
+}
+
+.cookie-btn-accept:active,
+.cookie-btn-learn:active {
+    transform: scale(0.98);
+}
+
+@media (max-width: 640px) {
+    .cookie-notice-banner {
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: none;
+        background: rgba(15, 23, 42, 0.72);
+        border-radius: 12px 12px 0 0;
+        border-bottom: none;
+        border-left: none;
+        border-right: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+        padding: 0.85rem 1rem calc(0.85rem + env(safe-area-inset-bottom, 0px));
+        box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.24);
+    }
+
+    .cookie-notice-text {
+        font-size: 0.8rem;
+        line-height: 1.42;
+        margin-bottom: 0.65rem;
+    }
+
+    /* Lift WhatsApp button cleanly above the bottom cookie banner on mobile */
+    body.cookie-banner-open .whatsapp-float {
+        bottom: calc(var(--cookie-banner-height, 110px) + 12px);
+    }
+}
+
+@media print {
+    .mobile-social-dock,
+    .cookie-notice-banner {
+        display: none !important;
+    }
+}

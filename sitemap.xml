@@ -74,6 +74,12 @@
     <changefreq>yearly</changefreq>
   </url>
   <url>
+    <loc>https://jaiti.in/cookie-guidelines.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.5</priority>
+    <changefreq>yearly</changefreq>
+  </url>
+  <url>
     <loc>https://jaiti.in/terms-and-conditions.html</loc>
     <lastmod>2026-12-05</lastmod>
     <priority>0.5</priority>

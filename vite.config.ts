@@ -14,6 +14,7 @@ export default defineConfig(() => {
           gallery: path.resolve(__dirname, 'gallery.html'),
           support: path.resolve(__dirname, 'support.html'),
           privacyPolicy: path.resolve(__dirname, 'privacy-policy.html'),
+          cookieGuidelines: path.resolve(__dirname, 'cookie-guidelines.html'),
           termsAndConditions: path.resolve(__dirname, 'terms-and-conditions.html'),
           childSafetyPolicy: path.resolve(__dirname, 'child-safety-policy.html'),
           adminLogin: path.resolve(__dirname, 'admin-login.html'),

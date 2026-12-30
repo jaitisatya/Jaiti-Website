@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' https: data: blob:; font-src 'self' data:; connect-src 'self' https://firestore.googleapis.com https://formspree.io https://www.gstatic.com; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io;">
+    <title>Cookie Guidelines | Jaiti Foundation</title>
+    <meta name="description" content="Learn how Jaiti Foundation uses essential browser local storage (with zero advertising or tracking cookies) to keep jaiti.in fast, private, and reliable.">
+    <link rel="canonical" href="https://jaiti.in/cookie-guidelines.html">
+    <meta name="author" content="Jaiti Foundation">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jaiti.in/cookie-guidelines.html">
+    <meta property="og:title" content="Cookie Guidelines | Jaiti Foundation">
+    <meta property="og:description" content="Learn how Jaiti Foundation uses essential browser local storage (with zero advertising or tracking cookies) to keep jaiti.in fast, private, and reliable.">
+    <meta property="og:image" content="https://jaiti.in/images/og-banner.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jaiti Foundation — Cookie Guidelines">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cookie Guidelines | Jaiti Foundation">
+    <meta name="twitter:description" content="Learn how Jaiti Foundation uses essential browser local storage (with zero advertising or tracking cookies) to keep jaiti.in fast, private, and reliable.">
+    <meta name="twitter:image" content="https://jaiti.in/images/og-banner.jpg">
+    <meta name="twitter:image:alt" content="Jaiti Foundation — Cookie Guidelines">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/webp" href="images/logo.webp" sizes="32x32">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0B508D">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="support.css">
+    <link rel="preload" href="fonts/inter-latin-2.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/playfair-display-latin-4.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="fonts-devanagari.css">
+
+    <style>
+        .policy-body {
+            background: #fff;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .policy-body h2 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 2.5rem;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid var(--light-gray);
+        }
+
+        .policy-body h3 {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .policy-body p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        .policy-body ul {
+            list-style: disc;
+            padding-left: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .policy-body ul li {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 0.4rem;
+        }
+
+        .policy-meta {
+            background: var(--lighter-gray);
+            border-left: 4px solid var(--primary);
+            border-radius: var(--radius);
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .policy-meta p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .policy-meta strong {
+            color: var(--text-primary);
+        }
+
+        .cookie-table-wrap {
+            overflow-x: auto;
+            margin: 1.25rem 0 1.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: var(--radius);
+        }
+
+        .cookie-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 560px;
+            font-size: 0.92rem;
+        }
+
+        .cookie-table th,
+        .cookie-table td {
+            text-align: left;
+            padding: 0.85rem 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            vertical-align: top;
+            line-height: 1.55;
+        }
+
+        .cookie-table th {
+            background: #f8fafc;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .cookie-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .cookie-status-used {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #166534;
+            background: #dcfce7;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .cookie-status-none {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 0.2rem 0.55rem;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+
+        .contact-box {
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-top: 2.5rem;
+            text-align: center;
+        }
+
+        .contact-box h3 {
+            color: white;
+            margin-bottom: 0.75rem;
+        }
+
+        .contact-box p {
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 0.4rem;
+        }
+
+        .contact-box a {
+            color: white;
+            text-decoration: underline;
+        }
+    </style>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "WebPage",
+                "name": "Cookie Guidelines | Jaiti Foundation",
+                "description": "Learn how Jaiti Foundation uses essential browser local storage (with zero advertising or tracking cookies) to keep jaiti.in fast, private, and reliable.",
+                "url": "https://jaiti.in/cookie-guidelines.html",
+                "inLanguage": "en-IN",
+                "isPartOf": {
+                    "@type": "WebSite",
+                    "name": "Jaiti Foundation (जयति फाउंडेशन)",
+                    "url": "https://jaiti.in/"
+                },
+                "publisher": {
+                    "@type": "NGO",
+                    "name": "Jaiti Foundation",
+                    "url": "https://jaiti.in/"
+                }
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {
+                        "@type": "ListItem",
+                        "position": 1,
+                        "name": "Home",
+                        "item": "https://jaiti.in/"
+                    },
+                    {
+                        "@type": "ListItem",
+                        "position": 2,
+                        "name": "Cookie Guidelines",
+                        "item": "https://jaiti.in/cookie-guidelines.html"
+                    }
+                ]
+            }
+        ]
+    }
+    </script>
+</head>
+
+<body>
+
+<!-- Skip to Main Content (Accessibility) -->
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<!-- ================= NAVIGATION ================= -->
+<nav class="navbar" aria-label="Main navigation">
+    <div class="container nav-container">
+        <a href="./" class="logo" aria-label="Jaiti Foundation (जयति फाउंडेशन)">
+            <img src="images/logo.webp" alt="Jaiti Foundation Logo" width="40" height="40" decoding="async" fetchpriority="high">
+            <div class="logo-text">
+                <span class="logo-en">Jaiti Foundation</span>
+                <span class="logo-hi">जयति फाउंडेशन</span>
+            </div>
+        </a>
+
+        <button type="button" class="mobile-header-support-btn open-support-modal" aria-label="Support Jaiti Foundation">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span>Support</span>
+        </button>
+
+        <button type="button" class="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-nav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul class="nav-links" id="primary-nav">
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="volunteer.html">Get Involved</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li>
+                <button type="button" class="nav-support-btn open-support-modal">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    <span>Support</span>
+                </button>
+            </li>
+        </ul>
+
+        <!-- ===== NAVBAR: Social Icons ===== -->
+        <div class="nav-social-links" aria-label="Social media links">
+            <a href="https://www.facebook.com/profile.php?id=61584517470665" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="nav-social-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V6.65c0-1.05.29-1.73 1.76-1.73z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/jaiti-foundation/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="nav-social-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.08 8.22C14.37 8.22 13.36 9.16 12.88 9.93V8.5H9.5C9.54 9.45 9.5 19.5 9.5 19.5H12.88V13.36C12.88 13.02 12.91 12.69 13.01 12.45C13.28 11.78 13.9 11.09 14.93 11.09C16.29 11.09 17.06 12.13 17.06 13.65V19.5H20.44V13.02Z"/></svg>
+            </a>
+            <a href="https://www.youtube.com/@foundationjaiti" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="nav-social-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/jaitifoundation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="nav-social-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- ================= MAIN CONTENT LANDMARK ================= -->
+<main id="main-content">
+
+<!-- ================= PAGE HEADER ================= -->
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <span class="page-label">Legal</span>
+            <h1>Cookie Guidelines</h1>
+            <p>Clear information about how browser storage works on jaiti.in.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= GUIDELINES CONTENT ================= -->
+<section class="section">
+    <div class="container">
+        <div class="policy-body">
+
+            <div class="policy-meta">
+                <p><strong>Last Updated:</strong> December 30, 2026</p>
+                <p><strong>Effective Date:</strong> December 30, 2026</p>
+                <p style="margin-top:0.5rem;">These Cookie Guidelines explain how <strong>Jaiti Foundation</strong> (Registration No. 202603182102247) handles cookies and browser storage on <strong>jaiti.in</strong>. Read this alongside our <a href="privacy-policy.html" style="color: var(--primary); text-decoration: underline;">Privacy Policy</a>.</p>
+            </div>
+
+            <!-- 1 -->
+            <h2>1. What Are Cookies &amp; Browser Storage?</h2>
+            <p>
+                Cookies are small text files saved on your device by a website to remember settings or activity.
+                Modern browsers also provide <strong>localStorage</strong> and <strong>sessionStorage</strong>, which store small amounts of non-executable data directly inside your browser so websites load smoothly without sending that data across external websites.
+            </p>
+
+            <!-- 2 -->
+            <h2>2. What Jaiti Foundation Uses (and Does Not Use)</h2>
+            <p>
+                We believe in keeping your browsing private. <strong>jaiti.in does not set tracking cookies, advertising cookies, or Google Analytics cookies.</strong> Instead, we use only essential browser storage strictly needed for website performance and accurate anonymous counting.
+            </p>
+
+            <div class="cookie-table-wrap">
+                <table class="cookie-table">
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Status on jaiti.in</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Essential / Functional Storage</strong></td>
+                            <td><span class="cookie-status-used">Used (localStorage)</span></td>
+                            <td>Remembers that you dismissed this notice, caches gallery photo lists locally for faster loading, and helps keep voluntary support form actions reliable.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Anonymous Daily Visit Counts</strong></td>
+                            <td><span class="cookie-status-used">Used (localStorage / sessionStorage)</span></td>
+                            <td>Prevents duplicate daily count spikes from page refreshes on the same browser and excludes administrator devices from public visit statistics. Stores no IP address, name, or personal tracking ID.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Advertising &amp; Marketing Cookies</strong></td>
+                            <td><span class="cookie-status-none">Not Used</span></td>
+                            <td>We do not run ads, retargeting pixels, or cross-site marketing trackers.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Third-Party Analytics Cookies</strong></td>
+                            <td><span class="cookie-status-none">Not Used</span></td>
+                            <td>We do not load Google Analytics or behavioral profiling scripts.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 3 -->
+            <h2>3. Specific Browser Storage Keys We Use</h2>
+            <p>For complete transparency, the public website may save the following simple values in your browser:</p>
+            <ul>
+                <li><strong><code>jaiti_storage_notice_accepted</code></strong> — remembers that you clicked <strong>Accept</strong> on our notice banner so it does not keep appearing on every visit.</li>
+                <li><strong><code>jaiti_gallery_photos</code></strong> — temporary local cache of gallery items so photos load faster on repeat visits.</li>
+                <li><strong><code>jaiti_pv_ts_*</code> / <code>jaiti_visitor_last_day</code></strong> — short refresh cooldown and daily flag so anonymous site visit counts remain accurate (no personal data stored).</li>
+                <li><strong><code>jaiti_support_leads</code></strong> — local browser copy when you voluntarily submit a support enquiry on your device.</li>
+                <li><strong><code>jaiti_admin_*</code> (Admin Panel Only)</strong> — used strictly by authorized Jaiti Foundation administrators to manage login state and exclude their own devices from site statistics.</li>
+            </ul>
+
+            <!-- 4 -->
+            <h2>4. Third-Party Embeds &amp; Links</h2>
+            <p>
+                Some pages include embedded educational videos or links to official external platforms:
+            </p>
+            <ul>
+                <li><strong>YouTube (Privacy-Enhanced Mode):</strong> Embedded videos use <code>youtube-nocookie.com</code> so YouTube does not store viewing cookies unless you interact with or play the video.</li>
+                <li><strong>External Social &amp; Contact Links:</strong> Clicking links to Facebook, Instagram, YouTube, LinkedIn, WhatsApp, or Google Maps takes you to those platforms, which apply their own cookie and privacy policies.</li>
+            </ul>
+
+            <!-- 5 -->
+            <h2>5. How to Manage or Clear Browser Storage</h2>
+            <p>
+                You can clear or block cookies and local storage at any time directly inside your browser settings:
+            </p>
+            <ul>
+                <li><strong>Google Chrome:</strong> Settings → Privacy and security → Delete browsing data (or Site settings → Cookies and site data).</li>
+                <li><strong>Safari (iPhone / Mac):</strong> Settings → Safari → Clear History and Website Data.</li>
+                <li><strong>Mozilla Firefox:</strong> Settings → Privacy &amp; Security → Cookies and Site Data → Clear Data.</li>
+                <li><strong>Microsoft Edge:</strong> Settings → Privacy, search, and services → Clear browsing data.</li>
+            </ul>
+            <p>
+                Clearing browser storage will not stop you from reading our website or contacting us; you may simply see the storage notice banner again on your next visit.
+            </p>
+
+            <!-- 6 -->
+            <h2>6. Updates to These Guidelines</h2>
+            <p>
+                If we ever introduce a new feature that changes how cookies or browser storage are used on <strong>jaiti.in</strong>, we will update this page and reflect the new <strong>Last Updated</strong> date above before activating it.
+            </p>
+
+            <!-- Contact Box -->
+            <div class="contact-box">
+                <h3>Questions About Cookies or Privacy?</h3>
+                <p>If you have any questions about these Cookie Guidelines or how we handle browser storage, please reach out to us:</p>
+                <p style="margin-top: 1rem;">
+                    <strong>Email:</strong>
+                    <a href="mailto:jaitifoundation@gmail.com">jaitifoundation@gmail.com</a>
+                </p>
+                <p>
+                    <strong>Phone:</strong>
+                    <a href="tel:+916367916384">+91 6367916384</a>
+                </p>
+                <p><strong>Location:</strong> Jaipur, Rajasthan, India</p>
+                <p style="margin-top: 1rem; font-size: 0.875rem; opacity: 0.85;">
+                    We are available every day, 4:00 PM – 7:00 PM IST
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <div class="footer-logo">
+                    <img src="images/logo.webp" alt="Jaiti Foundation" width="40" height="40" loading="lazy" decoding="async">
+                    <span>Jaiti Foundation</span>
+                </div>
+                <p class="footer-description">
+                    Empowering underprivileged children through free education, moral values,
+                    and holistic development in Jaipur, Rajasthan.
+                </p>
+                <div class="footer-social">
+                    <a href="https://www.instagram.com/jaitifoundation/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="social-icon social-instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.youtube.com/@foundationjaiti" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="social-icon social-youtube">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61584517470665" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-icon social-facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                    </a>
+                    <a href="https://www.linkedin.com/company/jaiti-foundation/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="social-icon social-linkedin">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <p class="footer-heading">Quick Links</p>
+                <ul class="footer-links">
+                    <li><a href="sadak-kinare-wala-school.html">Our Teaching Journey</a></li>
+                    <li><a href="youtube.html">YouTube</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="terms-and-conditions.html">Terms &amp; Conditions</a></li>
+                    <li><a href="child-safety-policy.html">Child Safety Policy</a></li>
+                    <li><a href="support.html" class="open-support-modal" style="color: #e67e22; font-weight:700;">Support ❤️</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <p class="footer-heading">Contact Info</p>
+                <ul class="footer-contact">
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <a href="https://maps.app.goo.gl/LWgPchGAtbNz3mAq6" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">
+                            Near Radha Rani Circle, Mahal Road,<br>Jagatpura, Jaipur, Rajasthan – 302017
+                        </a>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        <a href="mailto:jaitifoundation@gmail.com">jaitifoundation@gmail.com</a>
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.37a16 16 0 0 0 5.72 5.72l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7a2 2 0 0 1 1.72 2.03z"/>
+                        </svg>
+                        <a href="tel:+916367916384" style="color: rgba(255,255,255,0.8); text-decoration: none;">+91 6367916384</a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <p class="footer-heading">Our Mission</p>
+                <p>
+                    To provide free, quality education and holistic development
+                    opportunities to every underprivileged child, building a
+                    brighter future for all.
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Jaiti Foundation. All rights reserved. | Empowering children through education. | <a href="privacy-policy.html" style="color: inherit; text-decoration: underline;">Privacy Policy</a> | <a href="cookie-guidelines.html" style="color: inherit; text-decoration: underline;">Cookie Guidelines</a> | <a href="terms-and-conditions.html" style="color: inherit; text-decoration: underline;">Terms &amp; Conditions</a> | <a href="child-safety-policy.html" style="color: inherit; text-decoration: underline;">Child Safety Policy</a></p>
+            <p class="footer-note">Jaiti Foundation is a registered NGO. Registration No. 202603182102247.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="script.js" defer></script>
+<script src="support-modal.js" defer></script>
+
+<!-- ================= FLOATING BUTTONS ================= -->
+<a href="https://wa.me/916367916384" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+    </svg>
+    <span class="whatsapp-tooltip">Chat with us!</span>
+</a>
+
+</body>
+</html>
